@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Start%20Page/index.html"
+    }
+  ]
+}
