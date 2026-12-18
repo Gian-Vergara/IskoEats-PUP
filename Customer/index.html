@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("auth-pending");</script>
+<style>html.auth-pending body{visibility:hidden}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a3263d">
+<title>IskoEats</title>
+<link rel="icon" type="image/png" href="assets/icon_logo.png">
+<!-- CSS is linked here -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER (logo, burger icon, welcome text) ===== -->
+<!-- sticky top area: header + tabs stay visible while scrolling -->
+<div class="top">
+<header class="header">
+  <!-- this is the ICON_BURGER button; JS swaps it to an "X" when the menu is open -->
+  <button id="burgerBtn" class="burger" aria-label="Menu">
+    <img id="burgerIcon" src="assets/icon_burger.png" alt="">
+    <span id="burgerX" class="x hidden">X</span>
+  </button>
+  <img class="logo" src="assets/icon_logo.png" alt="IskoEats">
+  <button id="accountDeletionBanner" class="account-deletion-banner hidden" type="button" aria-haspopup="dialog">
+    Warning: Account Forfeiture
+  </button>
+  <div class="welcome"><b>Welcome!</b><br><span id="customerName">Loading account...</span></div>
+
+  <!-- dropdown opened by the burger: Food Restrictions / Help and Support / Log out -->
+  <nav id="burgerMenu" class="burger-menu hidden">
+    <button id="menuAllergens">Food Restrictions</button>
+    <!-- Help and Support goes to Gmail (see script.js) -->
+    <button id="menuHelp">Help and Support</button>
+    <!-- Send a Report opens the report form (goes to the admin, see script.js) -->
+    <button id="menuReport">Send a Report</button>
+    <button id="menuLogout">Log out</button>
+  </nav>
+</header>
+
+<!-- ===== TABS ===== -->
+<nav class="tabs">
+  <button class="tab active" data-page="map">Map</button>
+  <button class="tab" data-page="menu">Menu</button>
+  <button class="tab" data-page="cart">Cart<span id="tabBadge" class="tab-badge hidden"></span></button>
+  <button class="tab" data-page="orders">Orders</button>
+</nav>
+</div>
+
+<main class="app">
+  <!-- ===== PAGE: MAP ===== -->
+  <section id="page-map" class="page">
+    <!-- white card sitting on the red blur background: Reminder, then the maroon title bar, then the map -->
+    <div class="map-card">
+      <div class="reminder"><h3>Reminder</h3><p>Campus stalls are open 7 AM to 7 PM.</p></div>
+      <h2 class="map-title">Popular Food Nearby</h2>
+      <!-- this is the map; the pins are drawn on the image, hotspots are placed on top by JS -->
+      <div class="map-wrap" id="mapWrap">
+        <img src="assets/lagoon_map.png" alt="Campus map">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: MENU ===== -->
+  <section id="page-menu" class="page hidden">
+    <!-- stall banner: only shown after a stall is tapped on the map -->
+    <div id="stallBanner" class="stall-banner hidden"></div>
+
+    <h2 id="menuTitle" class="menu-title">Today's Menu</h2>
+    <!-- search bar + sort button (sorts by price) -->
+    <div class="menu-tools">
+      <input id="menuSearch" class="menu-search" type="search" placeholder="Search food or stall..." autocomplete="off">
+      <div class="sort-wrap">
+        <button id="sortBtn" class="sort-btn" aria-label="Sort"><img src="assets/icon_sort.png" alt=""></button>
+        <div id="sortMenu" class="sort-menu hidden">
+          <button data-s="avail">Available</button>
+          <button data-s="asc" class="active">Lowest to highest</button>
+          <button data-s="desc">Highest to lowest</button>
+        </div>
+      </div>
+    </div>
+    <div id="foodList" class="food-list"></div>
+  </section>
+
+  <!-- ===== PAGE: CART (order summary + e-payment) ===== -->
+  <section id="page-cart" class="page hidden">
+    <div id="cartArea"></div>
+  </section>
+
+  <!-- ===== PAGE: ORDERS ===== -->
+  <section id="page-orders" class="page hidden">
+    <div class="select-wrap">
+      <button id="orderFilterBtn" class="select-btn"><span id="orderFilterLabel">All Orders</span><img src="assets/icon_dropbox.png" alt=""></button>
+      <div id="orderFilterMenu" class="select-menu hidden">
+        <button data-f="all" class="active">All Orders</button>
+        <button data-f="active">Active</button>
+        <button data-f="past">Past</button>
+      </div>
+    </div>
+    <p class="order-retention-note">Completed or cancelled orders are hidden 24 hours after placement. Active orders stay visible.</p>
+    <div id="orderList"></div>
+  </section>
+</main>
+
+<!-- ===== CHECK OUT BAR (appears when cart has items) ===== -->
+<div id="checkoutBar" class="checkout-bar hidden">
+  <span id="cartCount" class="count">0</span>
+  <div class="bar-text"><span id="barItems"></span><br><span id="barTotal"></span></div>
+  <button id="checkoutBtn" class="btn">Check out</button>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+
+
+<!-- ===== PAYMENT TERMS POP-UP ===== -->
+<div id="termsModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Please Read</h3>
+    <ul class="terms-list">
+      <li>No refunds. All payments are final once sent.</li>
+      <li>Check the number and amount first. Money sent to the wrong number or amount can't be recovered by IskoEats or the stall.</li>
+      <li>Send the exact total for each stall and upload a clear, uncropped screenshot that shows the reference number.</li>
+      <li>Your order is prepared only after the stall verifies your payment.</li>
+      <li>Orders with fake, edited or missing screenshots will be cancelled.</li>
+      <li>Unclaimed orders are not refunded.</li>
+    </ul>
+    <button id="termsClose" class="btn right">Got it</button>
+  </div>
+</div>
+
+<!-- ===== SEND REPORT POP-UP (goes to the admin) ===== -->
+<div id="reportModal" class="modal hidden">
+  <div class="modal-box">
+    <button id="reportClose" class="modal-x" aria-label="Close">&times;</button>
+    <h3>Send Report</h3>
+    <p>Found a problem or want to tell the admin something? Write it below and we will send it to the IskoEats admin.</p>
+    <div class="report-body">
+      <label for="reportType">Type</label>
+      <select id="reportType">
+        <option>Problem with an order</option>
+        <option>Problem with a stall</option>
+        <option>App bug</option>
+        <option>Other</option>
+      </select>
+      <label for="reportMsg">Message</label>
+      <textarea id="reportMsg" rows="5" maxlength="4000" placeholder="Describe what happened..."></textarea>
+      <!-- live character counter (max 4000) -->
+      <div id="reportCount" class="report-count">0 / 4000</div>
+    </div>
+    <button id="reportSend" class="btn right">Send</button>
+  </div>
+</div>
+
+<div id="accountDeletionModal" class="account-deletion-overlay hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="accountDeletionTitle">
+  <section class="account-deletion-dialog">
+    <button id="accountDeletionClose" class="account-deletion-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="accountDeletionTitle">Warning: Account Forfeiture</h2>
+    <p id="accountDeletionMessage"></p>
+    <p>You can continue to view and resolve your active orders. New orders and account access are disabled.</p>
+  </section>
+</div>
+
+<!-- small message that pops up (e.g. "Added to cart") -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== FOOD RESTRICTIONS POP-UP (allergens + other restrictions) ===== -->
+<div id="allergenModal" class="modal hidden">
+  <div class="modal-box">
+    <button id="allergenClose" class="modal-x" aria-label="Close">&times;</button>
+    <h3>Food Restrictions</h3>
+    <p>Tick everything you are allergic to or cannot have and we will show a caution sign on any food that does not fit. Nothing to avoid? Leave everything unticked and press Save.</p>
+    <h5 class="restr-title">Allergens</h5>
+    <div id="allergenList" class="allergen-list"></div>
+    <h5 class="restr-title line">Other restrictions</h5>
+    <div id="restrictionList" class="allergen-list restr-list"></div>
+    <button id="allergenSave" class="btn right">Save</button>
+  </div>
+</div>
+
+<!-- JS is linked here (the JS builds everything inside the empty containers above) -->
+<script src="../auth.js"></script>
+<script src="script.js"></script>
+<script>
+  function scheduleCustomerOrderRefresh() {
+    window.setTimeout(function() {
+      if (document.visibilityState !== "visible") {
+        scheduleCustomerOrderRefresh();
+        return;
+      }
+      IskoEats.loadOrders()
+        .catch(function(error) {
+          console.error("Unable to refresh customer orders.", error);
+        })
+        .finally(scheduleCustomerOrderRefresh);
+    }, 3000);
+  }
+  function scheduleCustomerAccountRefresh() {
+    window.setTimeout(function() {
+      if (document.visibilityState !== "visible") {
+        scheduleCustomerAccountRefresh();
+        return;
+      }
+      IskoEats.refreshAccount()
+        .catch(function(error) {
+          console.error("Unable to refresh customer account state.", error);
+        })
+        .finally(scheduleCustomerAccountRefresh);
+    }, 15000);
+  }
+
+  IskoEatsAuth.requireRole("CUSTOMER")
+    .then(function(account) {
+      if (!account) return null;
+      IskoEats.setCustomer(account);
+      scheduleCustomerOrderRefresh();
+      scheduleCustomerAccountRefresh();
+      return IskoEats.loadOrders();
+    })
+    .catch(function(error) {
+      console.error("Unable to verify the customer session.", error);
+      var toast = document.getElementById("toast");
+      if (toast) {
+        toast.textContent = error.message || "Unable to load your account.";
+        toast.classList.add("show");
+      }
+    });
+</script>
+</body>
+</html>

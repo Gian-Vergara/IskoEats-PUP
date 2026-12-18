@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IskoEats | Welcome</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+
+  <!-- CONNECTION: HTML -> CSS (loads style.css so this page gets its design) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- This is the whole landing page (background image is set in the CSS) -->
+  <main class="landing">
+
+    <!-- This is the IskoEats logo (top-center) -->
+    <div class="logo">
+      <img src="assets/logo.png" alt="IskoEats logo">
+    </div>
+
+    <!-- This is the main welcome section (headline + description + button) -->
+    <section class="hero">
+
+      <!-- This is the WELCOME! headline (Helvetica Bold) -->
+      <h1 class="hero__title">WELCOME!</h1>
+
+      <!-- This is the short description under the headline (Roboto) -->
+      <p class="hero__text">
+        Pre-order your favorite food from the Lagoon stalls, pay online and
+        pick it up the moment it is ready. No more long lines between classes.
+      </p>
+
+      <!-- This is the GET STARTED button (Roboto Bold, color #24ae6b)
+         CONNECTION: id="getStartedBtn" is used by script.js, class="btn-start" is styled in style.css -->
+      <a class="btn-start" id="getStartedBtn" href="../Login/index.html">GET STARTED</a>
+    </section>
+
+    <!-- These are the three feature cards at the bottom -->
+    <ul class="features">
+
+      <!-- This is the "Skip the queue" card (icon_skip) -->
+      <li class="feature">
+        <img class="feature__icon" src="assets/icon_skip.png" alt="">
+        <div>
+          <strong class="feature__title">Skip the queue</strong>
+          <span class="feature__sub">Order ahead</span>
+        </div>
+      </li>
+
+      <!-- This is the "Live menus" card (icon_menu) -->
+      <li class="feature">
+        <img class="feature__icon" src="assets/icon_menu.png" alt="">
+        <div>
+          <strong class="feature__title">Live menus</strong>
+          <span class="feature__sub">Always up to date</span>
+        </div>
+      </li>
+
+      <!-- This is the "E-payment" card (icon_ewallet) -->
+      <li class="feature">
+        <img class="feature__icon" src="assets/icon_ewallet.png" alt="">
+        <div>
+          <strong class="feature__title">E-payment</strong>
+          <span class="feature__sub">Quick and easy</span>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <!-- This is the black footer (brand + description + big tagline + contact + copyright) -->
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <!-- LEFT SIDE: logo + name, small tagline, description, big tagline -->
+      <div class="footer__brand">
+
+        <!-- This is the logo beside the IskoEats name -->
+        <div class="footer__top">
+          <img class="footer__logo" src="assets/logo_footer.png" alt="IskoEats logo">
+          <div>
+            <p class="footer__name">IskoEats</p>
+            <p class="footer__small">SKIP THE LINE &middot; EAT SMART</p>
+          </div>
+        </div>
+
+        <!-- This is the short description -->
+        <p class="footer__about">
+          A pre-order system for the food stalls at the PUP Sta. Mesa Lagoon.
+          Check the daily menu, see what is available, and order before you go.
+        </p>
+
+        <!-- This is the big red tagline -->
+        <p class="footer__big">
+          SKIP THE LINE.<br>EAT SMART.<br>BE ISKO.
+        </p>
+      </div>
+
+      <!-- RIGHT SIDE (desktop) / below the tagline (mobile): contact info -->
+      <div class="footer__contact">
+        <h2 class="footer__heading">Contact Us</h2>
+
+        <!-- Email (plain text only, nothing happens when clicked) -->
+        <p class="footer__item">
+          <img class="footer__icon" src="assets/icon_chat.png" alt="">
+          <span>IskoEatsPH@gmail.com</span>
+        </p>
+
+        <!-- Location -->
+        <p class="footer__item">
+          <img class="footer__icon" src="assets/icon_pin.png" alt="">
+          <span>PUP Sta. Mesa, Manila</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- This is the copyright bar at the very bottom
+         (the grey line spans the whole page width, the text stays lined up with the content) -->
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; 2026 IskoEats. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CONNECTION: HTML -> JS (loads script.js; it finds elements here by their id, e.g. getStartedBtn) -->
+  <script src="script.js"></script>
+</body>
+</html>

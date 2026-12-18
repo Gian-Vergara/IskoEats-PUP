@@ -1,0 +1,5 @@
+{
+  "java.autobuild.enabled": true,
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "liveServer.settings.port": 5500
+}

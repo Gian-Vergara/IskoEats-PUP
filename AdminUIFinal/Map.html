@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>document.documentElement.classList.add("auth-pending");</script>
+    <style>html.auth-pending body{visibility:hidden}</style>
+    <script>
+        if (new URLSearchParams(window.location.search).has("embedded")) {
+            document.documentElement.classList.add("embedded-page");
+        }
+    </script>
+    <script>
+        window.ISKOEATS_DEMO_MODE = false;
+    </script>
+
+    <link rel="stylesheet" href="admin-shell.css">
+    <link rel="stylesheet" href="map.css">
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
+    <script src="https://kit.fontawesome.com/895c43d99c.js" crossorigin="anonymous" defer></script>
+    <script src="../auth.js" defer></script>
+    <script src="map.js" defer></script>
+    <script src="sidebar.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IskoEats Admin Map</title>
+</head>
+<body>
+    <div class="navbar">
+        <button class="openside" type="button" aria-controls="Sidebar" aria-expanded="false">
+            <img id="Pagelogo" src="Photos/Iskoeatslogo3.png" alt="IskoEats logo">
+            <span id="WebsiteName">
+                <span class="navtext" id="T1">Isko</span>
+                <span class="navtext" id="T2">Eats</span>
+            </span>
+        </button>
+    </div>
+
+    <aside id="Sidebar">
+        <div class="Side">
+            <div id="Sidenames">
+                <div class="side-options" id="profileinfocontainer">
+                    <img src="Photos/ICE penguin of madagascar.jpg" id="Profilepic" alt="Admin profile">
+                    <span id="AnotherText">System Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="sidebarcontents">
+            <a href="Admin.html">
+                <div class="side-options" id="Homepage">
+                    <i class="fa-solid fa-house-user" aria-hidden="true"></i>
+                    <span>Home Page</span>
+                </div>
+            </a>
+
+            <a href="Map.html">
+                <div class="side-options" id="map">
+                    <i class="fa-solid fa-map" aria-hidden="true"></i>
+                    <span>Map</span>
+                </div>
+            </a>
+
+            <a href="Inbox.html">
+                <div class="side-options" id="inbox">
+                    <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+                    <span>Inbox</span>
+                </div>
+            </a>
+        </div>
+
+        <nav id="Logout">
+            <button id="Logoutbtn" type="button">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                Log Out
+            </button>
+        </nav>
+    </aside>
+
+    <main class="admin-map-page" aria-label="Vendor map">
+        <header class="map-page-header">
+            <h1>Vendor Map</h1>
+            <p>Click the map to assign a verified vendor. Select a pin to view the vendor's menu.</p>
+        </header>
+
+        <section class="map-card" aria-labelledby="map-title">
+            <div class="reminder">
+                <h2>Reminder</h2>
+                <p>Click a vendor pin to view their menu.</p>
+            </div>
+            <h2 class="map-title" id="map-title">Popular Food Nearby</h2>
+            <div class="map-wrap" id="mapWrap">
+                <img id="admin-map-image" src="../Customer/assets/lagoon_map.png" alt="PUP Lagoon campus map">
+                <p class="map-message" id="mapMessage" role="status">Loading vendor locations...</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="map-modal hidden" id="assignModal" aria-hidden="true">
+        <section class="map-dialog" role="dialog" aria-modal="true" aria-labelledby="assign-title">
+            <h2 id="assign-title">Assign Vendor to Map</h2>
+            <p>Choose the verified vendor to place at this location.</p>
+            <label for="vendorSelect">Vendor</label>
+            <select id="vendorSelect"></select>
+            <div class="map-dialog-actions">
+                <button type="button" class="button-secondary" id="cancelAssign">Cancel</button>
+                <button type="button" class="button-primary" id="saveAssign">Assign</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="map-modal hidden" id="menuModal" aria-hidden="true">
+        <section class="map-dialog menu-dialog" role="dialog" aria-modal="true" aria-labelledby="menuVendorName">
+            <button type="button" class="dialog-close" id="closeMenu" aria-label="Close vendor menu">&times;</button>
+            <h2 id="menuVendorName"></h2>
+            <p class="menu-subtitle">Vendor menu</p>
+            <div class="vendor-food-list" id="vendorFoodList" aria-live="polite"></div>
+            <div class="map-dialog-actions">
+                <button type="button" class="button-danger" id="removeLocation">Remove pin</button>
+                <button type="button" class="button-secondary" id="doneMenu">Close</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="map-toast" id="mapToast" role="status" aria-live="polite"></div>
+</body>
+</html>

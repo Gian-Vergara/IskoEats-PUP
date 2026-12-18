@@ -1,0 +1,303 @@
+/* ===== COLORS ===== */
+:root{--maroon:#a3263d;--dark:#7a1a2c;--green:#1faa6b;--redtag:#b5485a;--bg:#f6f6f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Helvetica,Arial,sans-serif;background:var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.hidden{display:none!important}
+
+/* ===== NOT SELECTABLE: text, images, icons and backgrounds cannot be selected/dragged ===== */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}   /* pointer-events none = cannot be clicked/dragged */
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+
+/* ===== HEADER ===== */
+.header{background:var(--maroon);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 12px;position:relative}
+.burger{width:42px;height:42px;border-radius:8px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.burger img{width:26px}
+.burger .x{color:#fff;font-weight:700;font-size:22px}
+.logo{height:34px}
+.welcome{margin-left:auto;min-width:0;text-align:right;font-size:13px;line-height:1.2}
+.welcome b{font-size:17px}
+.account-deletion-banner{margin-left:0;max-width:160px;min-width:90px;flex:0 1 155px;padding:7px 9px;border:1px solid rgba(255,255,255,.8);border-radius:8px;color:#fff;background:#7a1a2c;font-size:11px;font-weight:700;line-height:1.2}
+.account-deletion-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62)}
+.account-deletion-dialog{position:relative;width:min(100%,440px);padding:30px 24px 24px;border-radius:14px;background:#fff;color:#292929;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:left}
+.account-deletion-dialog h2{margin:0 28px 14px 0;color:var(--maroon);font-size:22px}
+.account-deletion-dialog p{margin:10px 0;line-height:1.5}
+.account-deletion-close{position:absolute;top:8px;right:12px;width:32px;height:32px;color:#555;font-size:28px;line-height:1}
+.burger-menu{position:absolute;left:10px;top:62px;width:calc(100% - 20px);max-width:240px;background:#fff;border:2px solid var(--maroon);border-radius:12px;z-index:30;overflow:hidden}
+.burger-menu button{display:block;width:100%;text-align:left;padding:10px 12px;font-weight:700;color:var(--maroon);font-size:16px;border-bottom:1px solid var(--maroon)}
+.burger-menu button:last-child{border:0}
+
+/* ===== TABS ===== */
+.tabs{display:flex;background:#fff;border-bottom:2px solid #ddd}
+.tab{flex:1;padding:14px 0;font-weight:700;color:#8a3a45;font-size:16px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.active{border-bottom-color:var(--maroon)}
+
+/* ===== PAGES + BACKGROUNDS (BG images are CSS backgrounds so they can't be selected) ===== */
+.page{padding:18px;min-height:70vh}
+
+/* ===== MAP PAGE ===== */
+.reminder{border-left:5px solid var(--maroon);padding-left:12px;margin-bottom:18px}
+.reminder h3{color:var(--maroon)}
+.reminder p{color:#666}
+.map-title{font-size:20px;margin-bottom:10px}
+/* MAP CARD: white rounded card on the red blur background (like the design) */
+.map-card{background:#fff;border-radius:22px;padding:14px 0 22px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.map-card .reminder{margin:0 14px 12px;border-left:4px solid var(--maroon);padding-left:10px}
+.map-card .reminder h3{font-size:15px}
+.map-card .reminder p{font-size:13px;line-height:1.25}
+/* maroon title bar that runs edge to edge across the card */
+.map-card .map-title{background:#a3263d;color:#fff;text-align:center;font-size:15px;padding:6px 10px;margin:0 0 14px}
+.map-wrap{position:relative;width:88%;margin:0 auto}
+.map-wrap img{width:100%;display:block}
+.map-empty-message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82%,340px);padding:12px 16px;border:2px solid var(--maroon);border-radius:14px;background:rgba(255,255,255,.94);color:var(--maroon);font-size:14px;font-weight:700;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+/* this is the clickable pin area placed on top of each stall's pin */
+.hotspot{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%}
+.hotspot .label{display:none;position:absolute;left:50%;top:-30px;transform:translateX(-30%);white-space:nowrap;background:#fff;border:2px solid var(--maroon);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px;color:#000}
+.hotspot.show .label{display:block}
+
+/* ===== STALL BANNER (PUP TRINAS header on the menu) ===== */
+.stall-banner{background:rgba(20,40,55,.85);color:#fff;padding:8px 14px 12px;margin-bottom:16px;position:relative}
+.stall-banner h2{text-align:center;border-bottom:1px solid #fff;padding-bottom:6px;margin-bottom:8px}
+.stall-banner p{font-weight:700;font-size:17px}
+.stall-banner .badge{position:absolute;right:30px;top:14px}
+
+/* ===== MENU HEADINGS ===== */
+.menu-title{text-align:center;color:var(--maroon);text-decoration:underline;margin-bottom:16px}
+/* this is the sorting dropdown (Most Affordable / Most Expensive) */
+
+/* ===== FOOD CARD ===== */
+.food-list{display:flex;flex-direction:column;gap:14px}
+.card{display:flex;gap:12px;background:#fff;border:1px solid #ccc;border-radius:18px;padding:12px;position:relative}
+.card.unavailable{opacity:.55}
+.card .pic{position:relative;width:42%;flex:none}
+.card .pic img.food{width:100%;height:130px;object-fit:cover;border-radius:12px;display:block}
+/* this is the ICON_RATING star badge */
+/* rating pill: sits inside the top-right corner of the food picture (small gap from the top and the right edge), fully rounded */
+.rating{position:absolute;right:4%;top:6px;left:auto;transform:none;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:999px;padding:2px 10px 2px 8px;font-size:13px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:5px;color:#333}
+.rating img{width:13px}
+.info{flex:1;display:flex;flex-direction:column;min-width:0}
+.top-row{display:flex;justify-content:space-between;gap:4px;align-items:flex-start;flex-wrap:wrap}
+.info h4{font-size:17px}
+.info .desc{font-size:12.5px;color:#666;margin-top:4px}
+.info .stall{font-size:11.5px;color:#666;border-left:2px solid #000;padding-left:3px;margin-top:3px}
+.bottom-row{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--green);font-weight:700;font-size:19px}
+.badges{display:flex;gap:4px}
+.badge{font-size:10.5px;font-weight:700;color:#fff;border-radius:10px;padding:2px 8px}
+.badge.open,.badge.left{background:var(--green)}
+.badge.closed,.badge.out{background:var(--redtag)}
+.caution{position:absolute;right:10px;bottom:46px;font-size:12px;color:#b00;font-weight:700}   /* allergen caution sign */
+/* this is the ICON_ADDTOCART button (green circle with the plus icon) */
+.add-btn{width:28px;height:28px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
+.add-btn img{width:15px}
+.add-btn:disabled{background:#6fcba5;cursor:not-allowed}
+
+/* ===== CHECKOUT BAR ===== */
+.checkout-bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;background:#fff;border:2px solid var(--maroon);border-radius:16px;padding:8px 12px;display:flex;align-items:center;gap:8px;z-index:20}
+.count{width:44px;height:44px;border-radius:50%;background:var(--maroon);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.bar-text{margin-right:auto;font-size:16px}
+
+.btn{background:var(--maroon);color:#fff;font-weight:700;font-size:17px;padding:8px 18px;border-radius:2px}
+.btn.right{display:block;margin:10px 0 0 auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== ORDER SUMMARY / E-PAYMENT PAPER ===== */
+.paper{background:#fff;padding:12px 14px;margin-bottom:14px}
+.paper h2{text-align:center;font-size:26px}
+.paper .sub{text-align:center;color:#888;font-size:13px;margin-bottom:6px}
+.paper hr{border:0;border-top:1px solid #aaa;margin:6px 0}
+.row{display:flex;justify-content:space-between;padding:4px 0;font-size:15px;gap:6px}
+.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:left;padding:4px 2px}
+.t td{padding:4px 2px}
+.t .c{text-align:center}.t .r{text-align:right}
+.total{color:var(--maroon);font-weight:700}
+/* quantity stepper (- 1 +) */
+.qty{display:inline-flex;align-items:center;border:1.5px solid #555;border-radius:6px;font-size:12px}
+.qty button{padding:1px 6px;font-weight:700;font-size:15px}
+.qty button:disabled{opacity:.3}
+.qty span{padding:0 4px}
+
+/* this is the border for the payment notice (pink dashed box) */
+.notice{border:2px dashed var(--dark);background:#ffd6dc;border-radius:16px;padding:10px 12px;margin:10px 0;color:#5a1020;font-size:14px}
+.notice b{letter-spacing:2px;color:var(--dark)}
+.notice ul{padding-left:18px}
+/* upload row: this is the ICON_UPLOAD button */
+.upload-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #aaa;padding:6px 0}
+.upload-btn{width:54px;height:46px;position:relative;display:flex;align-items:center;justify-content:center}
+.upload-btn img{width:100%}
+.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-btn.done{outline:3px solid var(--green);border-radius:10px}
+.terms{display:flex;gap:8px;align-items:center;font-weight:700;margin:10px 0}
+.terms input{width:22px;height:22px}
+.empty{text-align:center;color:#555;background:rgba(255,255,255,.85);padding:20px;border-radius:12px}
+
+/* ===== ORDERS PAGE ===== */
+.select-wrap{position:relative;margin-bottom:16px}
+.select-btn{width:100%;border:2px solid var(--maroon);border-radius:30px;background:#fff;padding:14px 18px;font-weight:700;font-size:20px;color:#6a1020;display:flex;justify-content:space-between;align-items:center}
+.select-btn img{width:18px}
+.select-menu{position:absolute;top:52px;left:12px;right:12px;background:#fff;border:2px solid var(--maroon);border-radius:14px;overflow:hidden;z-index:10}
+.select-menu button{display:block;width:100%;text-align:left;padding:8px 16px;font-size:20px;color:var(--maroon);border-bottom:1px solid var(--maroon)}
+.select-menu button.active{background:var(--maroon);color:#fff;font-weight:700}
+.order-retention-note{width:100%;margin:-4px auto 16px;text-align:center;color:#5a1020;font-size:13px;line-height:1.4}
+.order{background:#fff;padding:12px 14px;margin-bottom:16px}
+.order.past{background:rgba(255,255,255,.7);opacity:.85}
+.order h3{font-size:26px}
+.order .date{font-size:13px;color:#777;border-bottom:1px solid #aaa;padding-bottom:4px}
+/* order progress tracker: Pending > Preparing > Ready > Completed */
+.track{display:flex;justify-content:space-between;position:relative;margin:26px 6px 14px;font-size:14px}
+.track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:6px;height:3px;background:#d3d3d8}
+.track .fill{position:absolute;left:12.5%;top:6px;height:3px;background:var(--maroon)}
+.step{position:relative;text-align:center;color:#888;width:25%}
+.step i{display:block;width:14px;height:14px;border-radius:50%;background:#c9d0da;margin:0 auto 6px;position:relative;z-index:1}
+.step.on{color:var(--maroon)}.step.on i{background:var(--maroon)}
+
+/* =====================================================================
+   UPGRADES: layout, background, modal, mobile + desktop, polish
+   ===================================================================== */
+/* page width: phone-sized column on mobile, wide layout on desktop */
+:root{--maxw:480px;--g:max(0px,calc((100% - var(--maxw))/2))}
+@media(min-width:760px){:root{--maxw:1040px}}
+html{-webkit-text-size-adjust:100%}
+button,.tab{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #f2a7b3;outline-offset:2px}
+.app{max-width:var(--maxw);margin:0 auto}
+
+/* background image sits behind everything and fills the WHOLE screen (set by JS: body class) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgimg,none) center/cover no-repeat}
+body.bg-normal{--bgimg:url(assets/bg_blur_normal.jpg)}
+body.bg-red{--bgimg:url(assets/bg_blur_red.jpg)}
+
+/* sticky header + tabs, full width, content lined up with the page column */
+.top{position:sticky;top:0;z-index:25;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.header{padding:calc(12px + env(safe-area-inset-top)) max(12px,var(--g)) 12px}
+.tabs{padding:0 var(--g)}
+.burger-menu{left:max(10px,var(--g));top:calc(60px + env(safe-area-inset-top))}
+.tab{position:relative;transition:color .2s}
+.tab:hover{color:var(--maroon)}
+.tab-badge{position:absolute;top:6px;margin-left:4px;background:var(--maroon);color:#fff;font-size:11px;border-radius:10px;min-width:18px;padding:1px 5px}
+
+/* allergen pop-up (centered over a dimmed screen) */
+.modal{overflow-y:auto;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{position:relative;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;border:2px solid var(--maroon);border-radius:16px;width:100%;max-width:440px;animation:pop .2s ease}
+.modal-box h3{text-align:center;color:var(--maroon);padding:10px;border-bottom:2px solid var(--maroon);font-size:20px}
+.modal-box p{color:var(--maroon);text-align:center;padding:10px 14px;border-bottom:2px solid var(--maroon);font-size:15px;line-height:1.35}
+.modal-box .btn.right{margin:0 14px 14px auto}
+.allergen-list{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:10px 8px;padding:14px}
+.allergen-list label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;cursor:pointer;min-height:34px}
+/* custom maroon check boxes (same as the PDF) */
+.allergen-list input{appearance:none;-webkit-appearance:none;width:30px;height:30px;border:2px solid var(--maroon);border-radius:8px;background:#fff;flex:none;display:grid;place-content:center;cursor:pointer}
+.allergen-list input:checked{background:var(--maroon)}
+.allergen-list input:checked::after{content:"\2713";color:#fff;font-size:20px;line-height:1}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+
+/* toast message */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#222;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* smoother cards, "in cart" label, allergen warning */
+.card{transition:transform .15s,box-shadow .15s}
+.card:not(.unavailable):hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.add-btn{transition:transform .1s}.add-btn:not(:disabled):active{transform:scale(.88)}
+.incart{font-size:11.5px;color:var(--maroon);font-weight:700;margin:0 8px 0 auto}
+.caution{position:static;background:#fff3cd;border:1px solid #e0a800;border-radius:8px;padding:2px 6px;margin-top:4px;align-self:flex-start;color:#8a5a00}
+.checkout-bar{max-width:calc(var(--maxw) - 28px);bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 4px 14px rgba(0,0,0,.25);animation:pop .2s ease}
+.btn{transition:filter .15s}.btn:not(:disabled):hover{filter:brightness(1.12)}
+.thumb{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}
+.empty .btn{margin-top:10px}
+.map-hint{color:#666;font-size:13px;margin:-4px 0 12px}
+.hotspot{width:44px;height:44px}   /* bigger tap area for fingers */
+.hotspot::after{content:"";position:absolute;inset:10px;border-radius:50%;border:2px solid rgba(163,38,61,.7);animation:ping 1.8s infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+
+/* ---------- DESKTOP ---------- */
+@media(min-width:760px){
+  .page{padding:28px 20px}
+  .food-list,#orderList{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #orderList .empty{grid-column:1/-1}
+    #cartArea{max-width:640px;margin:0 auto}
+  .select-wrap{max-width:420px}
+  .stall-banner{border-radius:12px}
+  .modal-box{max-width:480px}
+}
+/* MAP PAGE on laptop/PC: same straight layout as the phone (Reminder, title, then the tall map below),
+   kept in one centered column so the map is not stretched or moved to the side */
+@media(min-width:900px){
+  #page-map{max-width:480px;margin:0 auto}
+  .map-wrap{width:88%}
+}
+/* keep the card a comfortable phone-like width on every screen */
+#page-map{padding-top:18px}
+@media(max-width:360px){.tab{font-size:14px}.card .pic img.food{height:110px}.info h4{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== MAP PINS: show the stall name on hover; unassigned pins are not clickable yet ===== */
+.hotspot:hover .label{display:block;z-index:5}
+.hotspot.inactive{cursor:default!important}
+.hotspot.inactive::after{display:none}
+.hotspot .label{pointer-events:none}
+
+/* send report pop-up */
+.report-body{padding:14px;display:flex;flex-direction:column;gap:6px}
+.report-body label{font-weight:700;color:var(--maroon);font-size:14px}
+.report-body select,.report-body textarea{width:100%;border:2px solid var(--maroon);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;background:#fff;-webkit-user-select:text;user-select:text}
+.report-body textarea{resize:vertical}
+
+
+/* ===== ALLERGEN CAUTION: sits on its own line inside the info column, never over the price / add button ===== */
+.caution{display:flex;align-items:flex-start;gap:6px;position:static;max-width:100%;margin:6px 0 8px;padding:4px 8px;line-height:1.25;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.caution img{width:14px;height:14px;flex:none;margin-top:1px;object-fit:contain}
+.bottom-row{padding-top:4px}
+
+/* ===== PAYMENT TERMS (pop-up) ===== */
+.terms-note{font-size:14px;line-height:1.4;margin:12px 0 4px;color:#333}
+.link-btn{color:var(--maroon);font-weight:700;text-decoration:underline;font-size:inherit;display:inline;padding:0}
+.terms{align-items:flex-start;font-size:14px}
+.terms input{flex:none}
+.terms-list{padding:12px 14px 4px 32px;color:#5a1020;font-size:14px;line-height:1.4;max-height:60vh;overflow-y:auto}
+.terms-list li{margin-bottom:8px}
+
+/* keeps the footer at the bottom even on short pages */
+body{display:flex;flex-direction:column;min-height:100vh;padding-bottom:96px}
+.app{width:100%;flex:1}
+
+/* used by the footer padding (already in your :root) */
+:root{--maxw:480px;--g:max(0px,calc((100% - var(--maxw))/2))}
+@media(min-width:760px){:root{--maxw:1040px}}
+
+
+
+/* food restrictions pop-up: section titles and the line that separates them */
+.restr-title{color:var(--maroon);font-size:15px;padding:12px 14px 0}
+.restr-title.line{border-top:2px solid var(--maroon);margin-top:2px}
+.restr-list{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:1fr 1fr}
+
+/* X button in the upper right of a pop-up */
+.modal-x{position:absolute;top:6px;right:8px;width:34px;height:34px;border-radius:50%;font-size:26px;line-height:1;color:var(--maroon);display:grid;place-content:center;z-index:2}
+.modal-x:hover{background:rgba(162,41,60,.12)}
+#reportSend:disabled{opacity:.6}
+
+/* ===== MENU SEARCH + SORT ===== */
+.menu-tools{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.menu-search{flex:1;min-width:0;border:2px solid var(--maroon);border-radius:30px;background:#fff;padding:11px 18px;font:inherit;font-size:16px;color:#333;outline:none;-webkit-user-select:text;user-select:text}
+.menu-search::placeholder{color:#a08a8e}
+.sort-wrap{position:relative;flex:none}
+.sort-btn{width:46px;height:46px;border:2px solid var(--maroon);border-radius:50%;background:#fff;display:grid;place-content:center}
+.sort-btn img{width:22px;height:auto}
+.sort-menu{position:absolute;top:52px;right:0;width:210px;background:#fff;border:2px solid var(--maroon);border-radius:14px;overflow:hidden;z-index:10}
+.sort-menu button{display:block;width:100%;text-align:left;padding:10px 16px;font-size:16px;color:var(--maroon);border-bottom:1px solid var(--maroon)}
+.sort-menu button:last-child{border-bottom:0}
+.sort-menu button.active{background:var(--maroon);color:#fff;font-weight:700}
+
+/* adjustable order date */
+.date-input{border:2px solid var(--maroon);border-radius:10px;padding:4px 8px;font:inherit;font-size:14px;color:#222;background:#fff;max-width:62%;-webkit-user-select:text;user-select:text}
+.date-pick{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* DATE row: label and pickers on one line */
+.date-row{align-items:center}
+.date-row>span:first-child{flex:none}
+.date-pick{flex-wrap:nowrap}
+.modal-x{background:transparent}
+
+/* report message character counter */
+.report-count{text-align:right;font-size:12px;color:#777;margin-top:-2px}

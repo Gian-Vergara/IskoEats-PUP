@@ -1,0 +1,360 @@
+@import url("admin-shell.css");
+
+.inbox-page {
+    width: min(1100px, calc(100% - 48px));
+    margin: 112px auto 48px;
+    color: #3b2020;
+}
+
+.inbox-header {
+    margin-bottom: 24px;
+}
+
+.inbox-header h1 {
+    margin: 0 0 8px;
+    color: rgb(133, 0, 0);
+    font-size: 32px;
+}
+
+.inbox-header p {
+    margin: 0;
+    color: #665454;
+    font-size: 16px;
+}
+
+.inbox-empty {
+    display: flex;
+    min-height: 360px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 40px 24px;
+    border: 1px solid rgba(133, 0, 0, 0.1);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 12px 35px rgba(87, 30, 30, 0.08);
+    text-align: center;
+}
+
+.inbox-empty[hidden],
+.report-modal[aria-hidden="true"] {
+    display: none;
+}
+
+.inbox-content {
+    position: relative;
+}
+
+.inbox-error {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fff0ef;
+    color: #8b1e18;
+}
+
+.inbox-messages {
+    display: grid;
+    gap: 12px;
+}
+
+.inbox-message {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border: 1px solid rgba(133, 0, 0, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 24px rgba(87, 30, 30, 0.06);
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.inbox-message:hover,
+.inbox-message:focus-visible {
+    border-color: rgba(133, 0, 0, 0.35);
+    box-shadow: 0 12px 30px rgba(87, 30, 30, 0.11);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.inbox-message-summary {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 12px;
+}
+
+.inbox-message-open {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.inbox-message-open:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid rgba(133, 0, 0, 0.6);
+    outline-offset: 4px;
+}
+
+.inbox-message-sender {
+    overflow: hidden;
+    color: #3b2020;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inbox-message-role {
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f7e8e4;
+    color: rgb(133, 0, 0);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.inbox-message-type {
+    overflow: hidden;
+    color: #665454;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inbox-message-preview {
+    overflow: hidden;
+    grid-column: 1 / 4;
+    color: #766565;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inbox-message-date {
+    color: #766565;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.inbox-delete {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: #fff0ef;
+    color: #a3201a;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.inbox-delete:hover:not(:disabled),
+.inbox-delete:focus-visible {
+    background: #a3201a;
+    color: #fff;
+    outline: none;
+}
+
+.inbox-delete:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.inbox-message.is-deleting {
+    animation: report-dismiss 0.32s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes report-dismiss {
+    to {
+        opacity: 0;
+        transform: translateX(32px) scale(0.98);
+    }
+}
+
+.report-modal {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(28, 12, 12, 0.55);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.report-modal.is-open {
+    opacity: 1;
+}
+
+.report-dialog {
+    position: relative;
+    width: min(620px, 100%);
+    max-height: min(80vh, 760px);
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(28, 12, 12, 0.24);
+    transform: translateY(10px);
+    transition: transform 0.18s ease;
+}
+
+.report-modal.is-open .report-dialog {
+    transform: translateY(0);
+}
+
+.report-dialog .document-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgb(196, 0, 0);
+    cursor: pointer;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.report-dialog .document-modal-close:hover {
+    color: rgb(153, 0, 0);
+}
+
+.report-modal-type {
+    margin: 0 42px 8px 0;
+    color: rgb(133, 0, 0);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.report-dialog h2 {
+    margin: 0 40px 22px 0;
+    color: #3b2020;
+    font-size: 24px;
+}
+
+.report-metadata {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 22px;
+}
+
+.report-metadata > div {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.report-metadata dt {
+    color: #766565;
+}
+
+.report-metadata dd {
+    overflow-wrap: anywhere;
+    margin: 0;
+    color: #3b2020;
+    font-weight: 600;
+}
+
+.report-modal-message {
+    min-height: 100px;
+    padding: 18px;
+    border: 1px solid rgba(133, 0, 0, 0.1);
+    border-radius: 12px;
+    background: #fffaf9;
+    color: #3b2020;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.inbox-empty-icon {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 18px;
+    place-items: center;
+    border-radius: 50%;
+    background: #f7e8e4;
+    color: rgb(133, 0, 0);
+    font-size: 32px;
+}
+
+.inbox-empty h2 {
+    margin: 0 0 8px;
+    color: #4b2424;
+    font-size: 22px;
+}
+
+.inbox-empty p {
+    max-width: 420px;
+    margin: 0;
+    color: #766565;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .inbox-page {
+        width: calc(100% - 32px);
+        margin-top: 96px;
+    }
+
+    .inbox-empty {
+        min-height: 300px;
+        padding: 32px 20px;
+    }
+
+    .inbox-message {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .inbox-message-summary {
+        grid-template-columns: auto 1fr;
+        gap: 5px 8px;
+    }
+
+    .inbox-message-type,
+    .inbox-message-date {
+        grid-column: 1 / -1;
+    }
+
+    .inbox-message-preview {
+        grid-column: 1 / -1;
+    }
+
+    .report-dialog {
+        padding: 24px 20px;
+    }
+
+    .report-metadata > div {
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inbox-message,
+    .inbox-message.is-deleting,
+    .report-modal,
+    .report-dialog {
+        animation-duration: 0.01ms;
+        transition-duration: 0.01ms;
+    }
+}

@@ -1,0 +1,31 @@
+
+    
+
+      Added features
+
+
+      - The Customer menu uses the backend catalog only; hardcoded sample vendors and foods are removed. Empty states appear until a verified vendor publishes food.
+      - Verified vendors can manage foods through the backend while the existing food-form design is preserved.
+      - Vendors can upload verification documents; Admin can view/download them. Files are limited to 2.5 MB each.
+      - Vendors can save their GCash number; customers can submit database-backed orders with one payment proof per vendor (2.5 MiB maximum per image). Vendors can view their own queue, receipt proofs, and update order statuses.
+      - Cancelling an order restores reserved stock and re-enables items disabled only because stock reached zero; a vendor's manual unavailable setting is preserved.
+      - Customer order history and vendor queues load from the backend; vendor queues refresh every 15 seconds.
+      - Vendor and Admin food history records menu additions and removals with item details and timestamps.
+      - Only saved customers and vendors can log in.
+      - Admin deletion immediately removes accounts without active orders. Accounts with active orders are deactivated for 24 hours, blocked from new logins and orders, and retained until active orders are resolved; completed order details and payment proofs remain linked to the order records, not the deleted account.
+      - Deactivated customers and vendors see a persistent account-forfeiture warning and a dismissible notice, and can access only their active orders while those orders are resolved.
+
+
+
+
+
+      Bugs and requirements that are currently missing
+
+      - Completed or cancelled customer orders are hidden from the order list 24 hours after placement; active orders remain visible.
+      - Completed or cancelled vendor orders are hidden 3 days after first appearing in the vendor list; active orders remain visible.
+      - Show a centered retention note below each order filter. Hiding orders does not delete database rows, items, or payment proofs.
+
+
+      - Uploading this website to the vercel
+
+

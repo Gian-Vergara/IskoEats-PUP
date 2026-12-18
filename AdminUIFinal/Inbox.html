@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>document.documentElement.classList.add("auth-pending");</script>
+    <style>html.auth-pending body{visibility:hidden}</style>
+    <script>
+        if (new URLSearchParams(window.location.search).has("embedded")) {
+            document.documentElement.classList.add("embedded-page");
+        }
+    </script>
+
+    <link rel="stylesheet" href="inbox.css">
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
+    <script src="https://kit.fontawesome.com/895c43d99c.js" crossorigin="anonymous" defer></script>
+
+    <script src="../auth.js" defer></script>
+    <script src="inbox.js" defer></script>
+    <script src="sidebar.js" defer></script>
+    <link rel="icon" type="image/png" href="Photos/Iskoeatslogo3.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IskoEats Admin Inbox</title>
+</head>
+<body>
+    <div class="navbar">
+        <button class="openside" type="button" aria-controls="Sidebar" aria-expanded="false">
+            <img id="Pagelogo" src="Photos/Iskoeatslogo3.png" alt="IskoEats logo">
+            <span id="WebsiteName">
+                <span class="navtext" id="T1">Isko</span>
+                <span class="navtext" id="T2">Eats</span>
+            </span>
+        </button>
+    </div>
+
+    <aside id="Sidebar">
+        <div class="Side">
+            <div id="Sidenames">
+                <div class="side-options" id="profileinfocontainer">
+                    <img src="Photos/ICE penguin of madagascar.jpg" id="Profilepic" alt="Admin profile">
+                    <span id="AnotherText">System Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="sidebarcontents">
+            <a href="Admin.html">
+                <div class="side-options" id="Homepage">
+                    <i class="fa-solid fa-house-user" aria-hidden="true"></i>
+                    <span>Home Page</span>
+                </div>
+            </a>
+
+            <a href="Map.html">
+                <div class="side-options" id="map">
+                    <i class="fa-solid fa-map" aria-hidden="true"></i>
+                    <span>Map</span>
+                </div>
+            </a>
+
+            <a href="Inbox.html">
+                <div class="side-options" id="inbox">
+                    <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+                    <span>Inbox</span>
+                </div>
+            </a>
+        </div>
+
+        <nav id="Logout">
+            <button id="Logoutbtn" type="button">
+                <i class="fa-solid fa-arrow-right-from-bracket" style="color: rgb(255, 255, 255);"></i>
+                Log Out
+            </button>
+        </nav>
+    </aside>
+
+    <main class="inbox-page">
+        <header class="inbox-header">
+            <h1>Inbox</h1>
+            <p>Messages and reports for the IskoEats admin team.</p>
+        </header>
+
+        <section class="inbox-content" aria-labelledby="inbox-empty-title">
+            <p class="inbox-error" id="inbox-error" role="alert" hidden></p>
+            <div class="inbox-messages" id="inbox-messages" aria-live="polite"></div>
+            <div class="inbox-empty" id="inbox-empty">
+                <div class="inbox-empty-icon" aria-hidden="true">
+                    <i class="fa-solid fa-inbox"></i>
+                </div>
+                <h2 id="inbox-empty-title">Reports from the users will appear here</h2>
+            </div>
+        </section>
+    </main>
+
+    <div class="report-modal" id="report-modal" aria-hidden="true">
+        <section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+            <button type="button" class="document-modal-close" id="report-modal-close" aria-label="Close report">
+                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+            </button>
+            <p class="report-modal-type" id="report-modal-type"></p>
+            <h2 id="report-modal-title">Report details</h2>
+            <dl class="report-metadata">
+                <div><dt>From</dt><dd id="report-modal-sender"></dd></div>
+                <div id="report-modal-stall-row" hidden><dt>Stall</dt><dd id="report-modal-stall"></dd></div>
+                <div><dt>Email</dt><dd id="report-modal-email"></dd></div>
+                <div><dt>Received</dt><dd id="report-modal-date"></dd></div>
+            </dl>
+            <div class="report-modal-message" id="report-modal-message"></div>
+        </section>
+    </div>
+</body>
+</html>

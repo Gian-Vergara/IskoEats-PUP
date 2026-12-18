@@ -1,0 +1,290 @@
+/* ===== COLOR + FONT VARIABLES (from FONT LIST & COLOR PALETTE) ===== */
+:root {
+  --green: #24ae6b;                 /* this is the GET STARTED button color */
+  --white: #ffffff;
+  --ink: #0b1f14;                   /* dark outline on the button */
+  --glass: rgba(70, 45, 35, 0.55);  /* this is the see-through card color */
+
+  --font-heading: Helvetica, "Helvetica Neue", Arial, sans-serif;  /* WELCOME! */
+  --font-body: Helvetica, "Helvetica Neue", Arial, sans-serif;     /* everything else */
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== PAGE BASE ===== */
+html, body { height: 100%; }
+body {
+  font-family: var(--font-body);
+  color: var(--white);
+  background: #3d6b3a; /* fallback color while the image loads */
+
+  /* Text can't be highlighted/selected - elements are only clicked */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Also stop images/logo from being dragged or selected */
+img, svg { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+a, button, [role="button"] { cursor: pointer; }
+::selection { background: transparent; }
+::-moz-selection { background: transparent; }
+
+/* ===== LANDING WRAPPER: full-screen blurred background image ===== */
+.landing {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 2.5rem);
+  padding: 2rem 1.25rem 7rem; /* extra bottom space pushes all the elements up a bit */
+  background: url("assets/background.jpg") center / cover no-repeat;
+}
+
+/* ===== LOGO (top-left) ===== */
+.logo {
+  display: block;
+  width: clamp(4.5rem, 15vw, 6.5rem); /* made a bit bigger */
+}
+.logo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+/* ===== HERO BLOCK ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 34rem;
+}
+
+/* This is the WELCOME! headline */
+.hero__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* This is the description paragraph */
+.hero__text {
+  font-weight: 400;
+  font-size: clamp(0.9rem, 3.4vw, 1.1rem);
+  line-height: 1.5;
+  max-width: 30rem;
+  margin-top: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* This is the GET STARTED button */
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  width: min(60%, 18rem);
+  padding: 1.0em 1.2em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+  letter-spacing: 0.02em;
+  color: var(--white);
+  background: var(--green);
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+.btn-start:hover  { filter: brightness(1.08); transform: translateY(-2px); }
+.btn-start:active { transform: translateY(0); }
+.btn-start:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+
+/* CONNECTION: CSS <- JS
+   script.js adds the class "is-loading" to the button when it is clicked,
+   and this rule gives the visual feedback. */
+.btn-start.is-loading {
+  filter: brightness(0.9);
+  pointer-events: none;
+  cursor: progress;
+}
+.btn-start.is-loading::after { content: " ..."; }
+
+/* ===== FEATURE CARDS (bottom row) ===== */
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* This is one see-through card */
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 12.5rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--glass);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* This is the icon inside a card */
+.feature__icon {
+  flex: none;
+  width: 2.2rem;
+  height: 1.9rem;
+  object-fit: contain;
+  color: var(--white);
+}
+
+/* Card title (Roboto Bold) and subtitle (Roboto) */
+.feature__title {
+  display: block;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.feature__sub {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+/* ===== DESKTOP VIEW: the 3 cards go side by side =====
+   (on mobile this rule does not apply, so the cards stay stacked as before) */
+@media (min-width: 768px) {
+  .features {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+/* ===== FOOTER (black) ===== */
+.footer {
+  background: #0a0a0a;
+  color: var(--white);
+  padding: 2.5rem 0 1.25rem; /* no side padding here, the sides are added on the inner parts */
+}
+
+/* holds the brand block and the contact block (mobile: stacked, left-aligned) */
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 67rem;          /* 64rem content + 1.5rem side space on each side */
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* logo + name row */
+.footer__top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.footer__logo { width: 3.2rem; height: auto; display: block; flex: none; }
+.footer__name {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+/* small spaced-out tagline under the name */
+.footer__small {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* description paragraph */
+.footer__about {
+  margin-top: 1.5rem;
+  max-width: 26rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* big red tagline */
+.footer__big {
+  margin-top: 1.75rem;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 6.5vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: #ff4b55;
+}
+
+/* contact section */
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.footer__heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+/* one contact row (icon + text) */
+.footer__item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--white);
+  text-decoration: none;
+}
+.footer__icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+/* copyright bar: the grey line goes from the far left to the far right */
+.footer__bottom {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.footer__copy {
+  max-width: 67rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* desktop footer: brand on the left, contact on the right */
+@media (min-width: 768px) {
+  .footer { padding: 3rem 0 1.5rem; }
+  .footer__inner, .footer__copy { max-width: 68rem; padding-left: 2rem; padding-right: 2rem; }
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+/* ===== RESPECT "REDUCE MOTION" SETTING ===== */
+@media (prefers-reduced-motion: reduce) {
+  .btn-start { transition: none; }
+}

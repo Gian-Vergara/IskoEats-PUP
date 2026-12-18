@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <script>document.documentElement.classList.add("auth-pending");</script>
+    <style>html.auth-pending body{visibility:hidden}</style>
+
+    <script>
+        if (new URLSearchParams(window.location.search).has("embedded")) {
+            document.documentElement.classList.add("embedded-page");
+        }
+    </script>
+    <script>
+        window.ISKOEATS_DEMO_MODE = false;
+    </script>
+
+    <!-- CSS Link -->
+    <link rel = "stylesheet" href = "Admin.Css">
+
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
+    <script src="https://kit.fontawesome.com/895c43d99c.js" crossorigin="anonymous" defer></script>
+
+    <!-- Javascript Link -->
+    <script src="../auth.js" defer></script>
+    <script src="password-validation.js" defer></script>
+    <script src = "Admin.js" defer></script>
+    <script src = "sidebar.js" defer></script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel= "icon" type = "image/png" href = "Photos/Iskoeatslogo3.png">
+    <!-- Title -->
+    <title>IskoEats Admin Panel</title>
+
+</head>
+
+
+<body>
+    
+
+    <!-- Navbar/ the main top of the website   -->
+
+    <div class = "navbar">
+        <button class="openside" type="button" aria-controls="Sidebar" aria-expanded="false">
+            <img id="Pagelogo" src="Photos/Iskoeatslogo3.png" alt="IskoEats logo">
+            <span id="WebsiteName">
+                <span class="navtext" id="T1">Isko</span>
+                <span class="navtext" id="T2">Eats</span>
+            </span>
+        </button>
+    </div>
+
+
+    <!-- Statistics, above the student pill-->
+
+    <div class = "statscontainer">
+
+        <div id = "Cont1"  class = "Cont">
+            <img src = "Photos/Time.png" class = "staticon" >
+            <div class = "info">
+                <span class = "statnum" id = "s1">0</span>
+                <span class = "statsdes" id = "textpending">Pending</span>
+            </div>
+        </div>
+        <div id = "Cont2" class = "Cont">
+            <img src = "Photos/Graduate Hat.png" class = "staticon" >
+            <div class = "info">
+                <span class = "statnum" id = "s2">0</span>
+                <span class = "statsdes" id = "textcustomers">Customers</span>
+            </div>
+        </div>
+        <div id = "Cont3" class = "Cont">
+            <img src = "Photos/Market.png" class = "staticon" >
+            <div class = "info">
+                <span class = "statnum" id = "s3">0</span>
+                <span class = "statsdes" id = "textvendors">Vendors</span>  
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and choose which account type to manage -->
+    <div id="admin-list-toolbar">
+        <div id="admin-search">
+            <div id="admin-search-container">
+                <button type="button" id="admin-search-button" aria-label="Search customer list">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <input id="admin-search-input" type="search" placeholder="Search Customer" aria-label="Search customer list">
+            </div>
+            <div id="admin-search-meta">
+                <p id="admin-list-label">Customer List</p>
+                <p id="admin-search-status" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+        <div id="account-controls">
+            <select id="account-type-select" class="inputbox2" aria-label="Account type">
+                <option value="customers">Customers</option>
+                <option value="vendors">Vendors</option>
+            </select>
+            <button type="button" id="Buttonforstudents">+ Add Customer</button>
+        </div>
+    </div>
+
+     <div id = "background">
+        <div id = "innereditstudentcontainer">
+
+            <div id = "Intrologin">
+                <h3>Add Customer</h3>
+            </div>
+
+            <div id = "Fullname1" class = "text">Full Name</div>
+            <input id = "customername" type = "text" class = "inputbox">
+
+            <div id = "Email1" class = "text">Email</div>
+            <input id = "customeremail" type = "email" class = "inputbox">
+
+
+            <div class="password-label-row">
+                <div id="Password1" class="text">Password</div>
+                <span id="customerpasswordhelp" class="password-requirement">
+                    <span data-password-rule="length">8 characters</span>
+                    <span class="password-rule-join">+</span>
+                    <span data-password-rule="number">1 number</span>
+                    <span class="password-rule-join">+</span>
+                    <span data-password-rule="special">1 special character</span>
+                </span>
+            </div>
+            <div id = "outerpassword">   
+                <input id="customerpassword" type="password" class="inputbox" aria-describedby="customerpasswordhelp">
+                <i id = "eyeview" class="fa-regular fa-eye-slash" ></i>
+            </div>
+            
+            
+            <div id = "StudentNumber1" class = "text">Student Number</div>
+            <input id = "customerid" type = "text" class = "inputbox">
+
+            <div id = "selection">
+                <span><button type = "button" id = "Cancel" class = "btnselect">Cancel</button></span>
+                <span><button type = "button" id = "savecustomer" class = "btnselect">Save</button></span>
+            </div>
+      </div>
+     </div>
+     
+
+     </div>
+    
+   
+    
+
+
+    <!-- Sidebar -->
+
+    <aside id = "Sidebar">
+        
+            <div class = "Side">
+                    <div id = "Sidenames">
+                        <div class = "side-options" id = "profileinfocontainer">
+                        <img src="Photos/ICE penguin of madagascar.jpg" id="Profilepic" alt="Admin profile">
+                        <span id="AnotherText">System Admin</span>
+                        </div>
+                    </div>
+            </div>
+            
+            <div id = "sidebarcontents">
+                <a href="Admin.html">
+                    <div class = "side-options" id = "Homepage">
+                        <i class="fa-solid fa-house-user" style="color: rgb(255, 255, 255);"></i>
+                        <span>Home Page</span>
+                    </div>
+                </a>
+
+                <a href="Map.html">
+                    <div class="side-options" id="map">
+                        <i class="fa-solid fa-map" aria-hidden="true"></i>
+                        <span>Map</span>
+                    </div>
+                </a>
+
+                <a href="Inbox.html">
+                    <div class = "side-options" id = "inbox">
+                        <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+                        <span>Inbox</span>
+                    </div>
+                </a>
+                
+
+                
+            </div>
+            
+
+            <nav id = "Logout">
+                <button id = "Logoutbtn">
+                    <i class="fa-solid fa-arrow-right-from-bracket" style="color: rgb(255, 255, 255);"></i>
+                    Log Out
+                </button>
+            </nav>
+
+    </aside>
+
+
+
+    <!-- Edit button for Student information-->
+
+    <div id = "editstudentcontainer">
+            <div id = "innereditstudentcontainer">
+                <div id = "Intrologin">
+                    <h3>Edit Customer</h3>
+                </div>
+                <div id = "Fullname1" class = "text">Full Name</div>
+                <input type = "text" id = "editFullname" class = "inputbox">
+                <div id = "Email1" class = "text">Email</div>
+                <input type = "email" id = "studentemailinfo" class = "inputbox">
+                <div class="password-label-row">
+                    <div class="text">New Password</div>
+                    <span id="editstudentpasswordhelp" class="password-requirement">
+                        <span data-password-rule="length">8 characters</span>
+                        <span class="password-rule-join">+</span>
+                        <span data-password-rule="number">1 number</span>
+                        <span class="password-rule-join">+</span>
+                        <span data-password-rule="special">1 special character</span>
+                    </span>
+                </div>
+                <div id="editstudentpasswordcontainer">
+                    <input type="password" id="editstudentpassword" class="inputbox" aria-describedby="editstudentpasswordhelp">
+                    <i id="eyevieweditstudent" class="fa-regular fa-eye-slash" role="button" tabindex="0" aria-label="Show password" aria-pressed="false"></i>
+                </div>
+                <div id = "StudentNumber1" class = "text">Student Number</div>
+                <input type = "text" id = "studentid" class = "inputbox">
+
+                <div id="selection" class="edit-form-actions">
+                    <button type="button" id="saveeditcustomer" class="btnselect">Save</button>
+                    <div class="edit-secondary-actions">
+                        <button type="button" id="Cancel2" class="btnselect">Cancel</button>
+                        <button type="button" id="delete-edit-customer" class="btnselect edit-delete-button"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Delete User</button>
+                    </div>
+                </div>
+        </div>
+        </div>
+     
+
+
+    <!-- Customer account list -->
+
+        <div id = "approvalcontainer">
+
+            <div id = "innerapprovalcontainer">
+                <div id = "Table">
+                    <span>NAME</span>
+                    <span id = "EMAIL">EMAIL</span>
+                    <span id = "STUDNO">STUDENT NO.</span>
+                    <span id = "DATEADDED">DATE ADDED</span>
+                </div>
+
+                <!-- Inner Container for students/customer -->
+
+                <div id = "customerinfo">
+                    <span id = "Nameinfo">JOHHNY S SUPER</span>
+                    <span id = "Emailinfo">johnnysuper@gmail.com</span>
+                    <span id = "Idinfo">MN 2024-182-23</span>
+
+                    <span class="customer-date">Date unavailable</span>
+                    
+                    <i id = "student-report" class="fa-regular fa-paper-plane student-report"></i>
+                    <button type = "button" id = "edit" class =  "buttoncondition">Edit</button>
+                </div>
+
+                
+
+
+                <!-- End -->
+            </div>
+
+        </div>
+
+
+
+
+
+
+      <!--Chosing Vendor Container-->
+
+
+    <div id="vendorcontainer">
+        <div id="innervendorcontainer">
+            <div class="vendor-head">
+                <span class = "vendorinfo" id = "ownername">NAME</span>
+                <span class = "vendorinfo" id = "stallemail1">EMAIL</span>
+                <span class = "vendorinfo" id = "stallname1">STALL NAME</span>
+                <span class = "vendorinfo" id = "stallstatus">STATUS</span>
+            </div>
+
+            <!--Vendor inner container information-->
+
+            <div class="vendor-row">
+                <span class = "vendorinfo2 vendor-owner" id = "ownername" >Cabornay</span>
+                <span class = "vendorinfo2 vendor-email" id = "stallemail2" >Ghiocabornay@gmail.com</span>
+                <span class = "vendorinfo2 vendor-stall" id = "stallname2" >Unli Pakpak</span>
+                
+                
+                <span id = "vendorstatuscontainer" class = "vendor-status">
+                    <span id = "vendorverified" class = "stallstatus approved" data-status="verified">
+                        <span id = "dotverified" class="approved-dot"></span>
+                        Verified
+                    </span>
+
+                    <span id = "vendornotverified" class = "stallstatus rejected" data-status="notverified">
+                        <span id = "dotnotverified" class="rejected-dot"></span>
+                        Not Verified
+                    </span>
+                </span>
+                
+
+                    
+
+                <i id = "vendor-report" class="fa-regular fa-paper-plane vendor-report"></i>
+                <button class="buttoncondition vendor-history" type="button" aria-haspopup="dialog" aria-controls="vendor-food-history-modal">History</button>
+                <button class = "buttoncondition" type = "button" id = "documents">Documents</button>
+                <button class = "buttoncondition" type = "button" id = "edit2" >edit</button>
+            </div>
+        </div>
+        
+    </div>
+
+
+    <!--Add Vendor form-->
+    <div id="addvendorcontainer">
+        <div id="inneraddvendorcontainer">
+            <div class="vendor-form-title">
+                <h3>Add Vendor</h3>
+            </div>
+
+            <div class="text">Full Name</div>
+                <input id="addvendorname" type="text" class="inputbox">
+
+            <div class="text">Email</div>
+                <input id="addvendoremail" type="email" class="inputbox">
+                
+            <div class="password-label-row">
+                <div class="text">Password</div>
+                <span id="addvendorpasswordhelp" class="password-requirement">
+                    <span data-password-rule="length">8 characters</span>
+                    <span class="password-rule-join">+</span>
+                    <span data-password-rule="number">1 number</span>
+                    <span class="password-rule-join">+</span>
+                    <span data-password-rule="special">1 special character</span>
+                </span>
+            </div>
+                <div id = "vendorpasswordcontainer">
+                     <input id="addvendorpassword" type="password" class="inputbox" aria-describedby="addvendorpasswordhelp">
+                     <i id = "eyeviewvendor" class="fa-regular fa-eye-slash" ></i>
+                </div>
+               
+
+            <div class="text">Stall name</div>
+                <input id="addvendorstallname" type="text" class="inputbox">
+
+            <div class="text">Status</div>
+            <select id="addvendorstatus" name="Status" class="inputbox2">
+                <option value="notverified">Not Verified</option>
+                <option value="verified">Verified</option>
+            </select>
+
+            <div class="vendor-form-actions">
+                <span><button type="button" id="Canceladdvendor" class="btnselect">Cancel</button></span>
+                <span><button type="button" id="Saveaddvendor" class="btnselect">Save</button></span>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!--Edit Vendor info-->
+
+
+    <div id = "editvendorcontainer">
+        <div id = "innereditvendorcontainer">
+            <div id = "Intrologin">
+                <h3>Edit Vendor</h3>
+            </div>
+            <div id = "Fullname1" class = "text">Full Name</div>
+            <input type = "text" id="editvendorname" class = "inputbox">
+            <div id = "Email1" class = "text">Email</div>
+            <input type = "email" id="editvendoremail" class = "inputbox">
+            <div class="password-label-row">
+                <div class="text">New Password</div>
+                <span id="editvendorpasswordhelp" class="password-requirement">
+                    <span data-password-rule="length">8 characters</span>
+                    <span class="password-rule-join">+</span>
+                    <span data-password-rule="number">1 number</span>
+                    <span class="password-rule-join">+</span>
+                    <span data-password-rule="special">1 special character</span>
+                </span>
+            </div>
+            <div id="editvendorpasswordcontainer">
+                <input type="password" id="editvendorpassword" class="inputbox" aria-describedby="editvendorpasswordhelp">
+                <i id="eyevieweditvendor" class="fa-regular fa-eye-slash" role="button" tabindex="0" aria-label="Show password" aria-pressed="false"></i>
+            </div>
+            <div id = "StudentNumber1" class = "text">Stall name</div>
+            <input type = "text" id="editvendorstallname" class = "inputbox">
+
+            <div class = "text">Status</div>
+
+            <select id="editvendorstatus" name="Status" class = "inputbox2">
+                <option value="notverified">Not Verified</option>
+                <option value="verified">Verified</option>
+            </select>
+
+            <div id="selection" class="edit-form-actions">
+                <button type="button" id="Save" class="btnselect">Save</button>
+                <div class="edit-secondary-actions">
+                    <button type="button" id="Cancel3" class="btnselect">Cancel</button>
+                    <button type="button" id="delete-edit-vendor" class="btnselect edit-delete-button"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Delete User</button>
+                </div>
+            </div>
+      </div>
+     </div>
+
+    
+
+     <!-- html report button or the paper plane  -->
+
+
+     <span id = "block">
+        <span id = "innerblock">
+            <form id = "Form">
+                <h2 id = "reporttext">SEND REPORT</h2>
+                <textarea id = "chatbox" name = "message" rows="5" cols="50" placeholder="Message" style="resize: none;"></textarea>
+                <div class="report-actions">
+                    <button type="button" id = "scrap"  class="reportbtn">Scrap</button>
+                    <button type="button" id = "send" class="reportbtn">Submit</button>
+                </div>
+            </form>
+        </span>
+    </span>
+
+
+    <div id="account-delete-modal" class="account-delete-modal" aria-hidden="true">
+        <section class="account-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="account-delete-title">
+            <h2 id="account-delete-title">Delete account?</h2>
+            <p id="account-delete-message"></p>
+            <div class="account-delete-actions">
+                <button type="button" id="cancel-account-delete">Cancel</button>
+                <button type="button" id="confirm-account-delete">Delete</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Documents modal for the vendor part -->
+    <div id="vendor-documents-modal" class="vendor-documents-modal" aria-hidden="true">
+        <section class="vendor-documents-dialog" role="dialog" aria-modal="true" aria-labelledby="doctitle">
+            <button type="button" class="document-modal-close" aria-label="Close documents">
+                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+            </button>
+            <h2 id="doctitle" class="vendor-documents-title">Documents</h2>
+            <p id="vendorname" class="vendor-documents-vendor"></p>
+            <div class="vendor-documents-list" id="innercore">
+                <p class="vendor-document-empty">Select a vendor to load documents.</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="vendor-food-history-modal" class="vendor-food-history-modal" aria-hidden="true">
+        <section class="vendor-food-history-dialog" role="dialog" aria-modal="true" aria-labelledby="vendor-food-history-title">
+            <button type="button" class="document-modal-close" aria-label="Close food history">
+                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+            </button>
+            <h2 id="vendor-food-history-title" class="vendor-documents-title">Food History</h2>
+            <p id="vendor-food-history-vendor" class="vendor-documents-vendor"></p>
+            <div class="vendor-food-history-list" id="vendor-food-history-list" role="list" aria-live="polite"></div>
+        </section>
+    </div>
+
+
+</body>
+    
+<!-- No more footer -->
+
+
+</html>

@@ -1,0 +1,133 @@
+/* Fonts: uses Open Sauce / Roboto if installed or placed in a "fonts" folder,
+   otherwise falls back to the system font. No internet needed. */
+@font-face { font-family: "Open Sauce"; font-weight: 400; src: local("Open Sauce"), local("Open Sauce One"), url("fonts/OpenSauce-Regular.ttf"); }
+@font-face { font-family: "Open Sauce"; font-weight: 700; src: local("Open Sauce Bold"), local("Open Sauce One Bold"), url("fonts/OpenSauce-Bold.ttf"); }
+@font-face { font-family: "Roboto Bold"; src: local("Roboto Bold"), local("Roboto-Bold"), url("fonts/Roboto-Bold.ttf"); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Open Sauce", "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #8fbf7a url("assets/background.png") center / cover no-repeat;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 36px 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #aaa;
+  background: #e6e6e6;
+  color: #000;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.close:hover { background: #d0d0d0; transform: scale(1.08); }
+.close:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+.logo { width: 56px; margin-bottom: 10px; }
+h1 { font-size: 22px; margin-bottom: 6px; }
+.subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
+
+form { text-align: left; }
+
+label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 6px 4px; }
+
+input, select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  margin-bottom: 14px;
+  font: inherit;
+  font-size: 14px;
+  background: #e6e6e6;
+  border: 1px solid #777;
+  border-radius: 14px;
+}
+input:focus, select:focus { outline: 3px solid rgba(36, 174, 107, 0.4); border-color: #24ae6b; }
+
+.pw-box { position: relative; }
+.pw-box input { padding-right: 52px; }
+.pw-box button {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pw-box button img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.error { color: #c62828; font-size: 13px; margin: -6px 0 10px 6px; }
+.error:empty { display: none; }
+
+.login-btn {
+  display: block;
+  width: 70%;
+  height: 46px;
+  margin: 6px auto 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #24ae6b;
+  color: #fff;
+  font-family: "Roboto Bold", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  cursor: pointer;
+}
+.login-btn:hover { background: #1d9158; }
+.login-btn:disabled { background: #9aa; cursor: not-allowed; }
+input:disabled { opacity: .6; cursor: not-allowed; }
+select:disabled { opacity: .6; cursor: not-allowed; }
+
+.footer {
+  margin: 0 -36px;
+  padding: 20px 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border-top: 2px solid rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+  color: #444;
+}
+.footer a { color: #0000ff; font-weight: 700; text-decoration: none; }
+
+/* ---- Forgot password card ---- */
+.forgot { max-width: 380px; padding: 26px 0 0; }
+.forgot h2 { font-size: 18px; }
+.forgot .subtitle { font-size: 14px; margin-bottom: 14px; }
+.steps { text-align: left; padding: 6px 22px 10px; border-top: 2px solid rgba(0, 0, 0, 0.3); }
+.step { margin-top: 14px; }
+.step h3 { font-size: 16px; margin-bottom: 4px; }
+.step p { font-size: 13px; color: #444; line-height: 1.35; }
+.forgot .footer.help { margin: 0; padding: 12px 16px 16px; font-size: 13px; color: #000; }
+.forgot .footer.help a { display: block; margin-top: 4px; font-size: 12px; }
+
+@media (max-width: 520px) {
+  body { padding: 14px; }
+  .card { max-width: 340px; padding: 26px 22px 0; }
+  .forgot { padding: 24px 0 0; }
+  .footer { margin: 0 -22px; }
+  .login-btn { width: 100%; }
+}

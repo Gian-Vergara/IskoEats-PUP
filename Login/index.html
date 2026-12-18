@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | IskoEats</title>
+  <link rel="icon" type="image/png" href="assets/iskoeats-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card" id="loginCard">
+    <button class="close" id="closeBtn" type="button">X</button>
+
+    <img class="logo" src="assets/iskoeats-logo.png" alt="IskoEats">
+    <h1>Welcome back!</h1>
+    <p class="subtitle">Log in to continue to your IskoEats portal.</p>
+
+    <form id="loginForm" autocomplete="on">
+      <label for="email">Email</label>
+      <input type="text" id="email" name="username" maxlength="35" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="e.g. juandelacruz@gmail.com">
+
+      <label for="password">Password</label>
+      <div class="pw-box">
+        <input type="password" id="password" name="password" maxlength="35" autocomplete="current-password" placeholder="e.g. ********">
+        <button type="button" id="togglePw" aria-label="Show password"><img id="pwIcon" src="assets/eye-visible.png" alt=""></button>
+      </div>
+
+      <p class="error" id="error"></p>
+      <button type="submit" class="login-btn" id="loginBtn">LOG IN</button>
+    </form>
+
+    <div class="footer">
+      Forgot your Password? <a href="#" id="forgotLink">Click here</a>
+    </div>
+  </div>
+
+  <!-- Forgot password (opens when "Click here" is clicked) -->
+  <div class="card forgot" id="forgotCard" hidden>
+    <button class="close" id="forgotClose" type="button">X</button>
+
+    <img class="logo" src="assets/iskoeats-logo.png" alt="IskoEats">
+    <h2>Forgot your password?</h2>
+    <p class="subtitle">Do these steps!</p>
+
+    <div class="steps">
+      <div class="step">
+        <h3>1. Message Us</h3>
+        <p>Contact us via Email and request a password reset. Message us at IskoEatsPH@gmail.com</p>
+      </div>
+      <div class="step">
+        <h3>2. Verify Your Account</h3>
+        <p>Provide your registered email address so we can verify your account.</p>
+      </div>
+      <div class="step">
+        <h3>3. Reset Your Password</h3>
+        <p>Follow the password reset instructions sent to your registered email</p>
+      </div>
+    </div>
+
+    <div class="footer help">
+      <p>Need further assistance? Contact the IskoEats support team.</p>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=IskoEatsPH@gmail.com"
+   target="_blank"> 
+	Contact Us
+	</a>
+    </div>
+  </div>
+
+  <script src="../auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
