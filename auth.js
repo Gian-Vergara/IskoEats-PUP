@@ -8,7 +8,7 @@
         : window.location.origin +  "https://iskoeats-pup.onrender.com/api";
     const API_BASE_URL = window.ISKOEATS_API_BASE || defaultApiBase;
     const LOGIN_URL = window.ISKOEATS_LOGIN_URL ||
-        "http://auth.localhost:5500/Login/index.html";
+    "https://iskoeats-pup.vercel.app/Login/index.html";
 
     window.ISKOEATS_API_BASE = API_BASE_URL;
     window.ISKOEATS_LOGIN_URL = LOGIN_URL;
