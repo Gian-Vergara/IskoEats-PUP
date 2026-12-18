@@ -1,11 +1,12 @@
 (function () {
+   
     const hostname = window.location.hostname || "127.0.0.1";
     const isLocalHost = hostname === "localhost" ||
         hostname === "127.0.0.1" ||
         hostname.endsWith(".localhost");
     const defaultApiBase = isLocalHost
         ? "http://" + hostname + ":8080/api"
-        : window.location.origin +  "https://iskoeats-pup.onrender.com/api";
+        : "https://iskoeats-pup.onrender.com/api";
     const API_BASE_URL = window.ISKOEATS_API_BASE || defaultApiBase;
     const LOGIN_URL = window.ISKOEATS_LOGIN_URL ||
     "https://iskoeats-pup.vercel.app/Login/index.html";
