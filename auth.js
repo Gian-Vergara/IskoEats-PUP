@@ -5,7 +5,7 @@
         hostname.endsWith(".localhost");
     const defaultApiBase = isLocalHost
         ? "http://" + hostname + ":8080/api"
-        : window.location.origin + "/api";
+        : window.location.origin +  "https://iskoeats-pup.onrender.com/api";
     const API_BASE_URL = window.ISKOEATS_API_BASE || defaultApiBase;
     const LOGIN_URL = window.ISKOEATS_LOGIN_URL ||
         "http://auth.localhost:5500/Login/index.html";
