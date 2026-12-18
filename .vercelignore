@@ -1,0 +1,6 @@
+Java Backend Database/
+**/target/
+.env
+.env.*
+!.env.example
+*.log
