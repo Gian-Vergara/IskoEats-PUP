@@ -159,7 +159,7 @@ public class SecurityConfiguration {
 
     @Bean
     CorsConfigurationSource corsConfigurationSource(
-        @Value("${APP_CORS_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500,http://auth.localhost:5500,http://customer.localhost:5500,http://vendor.localhost:5500,http://admin.localhost:5500}")
+        @Value("${APP_CORS_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500,http://auth.localhost:5500,http://customer.localhost:5500,http://vendor.localhost:5500,http://admin.localhost:5500,https://iskoeats-pup.vercel.app}")
         String allowedOrigins
     ) {
         CorsConfiguration configuration = new CorsConfiguration();
