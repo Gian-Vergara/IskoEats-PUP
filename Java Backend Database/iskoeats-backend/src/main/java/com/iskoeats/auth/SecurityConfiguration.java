@@ -63,8 +63,16 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    CookieCsrfTokenRepository csrfTokenRepository() {
-        return CookieCsrfTokenRepository.withHttpOnlyFalse();
+    CookieCsrfTokenRepository csrfTokenRepository(
+        @Value("${APP_CSRF_COOKIE_SAME_SITE:}") String csrfCookieSameSite
+    ) {
+        CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        if (!csrfCookieSameSite.isBlank()) {
+            repository.setCookieCustomizer(cookie -> cookie
+                .sameSite(csrfCookieSameSite)
+                .secure(true));
+        }
+        return repository;
     }
 
     @Bean
