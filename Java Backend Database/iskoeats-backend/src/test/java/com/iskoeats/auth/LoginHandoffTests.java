@@ -27,7 +27,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -119,7 +121,8 @@ class LoginHandoffTests {
         mockMvc.perform(options("/api/reports")
                 .header("Origin", "https://iskoeats-pup.vercel.app")
                 .header("Access-Control-Request-Method", "POST")
-                .header("Access-Control-Request-Headers", "content-type,x-xsrf-token"))
+                .header("Access-Control-Request-Headers",
+                    "content-type,x-xsrf-token,x-iskoeats-portal"))
             .andExpect(status().isOk())
             .andExpect(header().string("Access-Control-Allow-Origin", "https://iskoeats-pup.vercel.app"))
             .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
@@ -143,10 +146,14 @@ class LoginHandoffTests {
 
         MockHttpSession authenticatedSession =
             (MockHttpSession) exchange.getRequest().getSession(false);
-        assertTrue(authenticatedSession.getAttribute("SPRING_SECURITY_CONTEXT") != null);
+        assertNotNull(authenticatedSession);
+        assertNotNull(authenticatedSession.getAttribute(
+            PortalSecurityContextRepository.sessionContextAttributeName(AccountRole.CUSTOMER)
+        ));
 
         mockMvc.perform(get("/api/auth/me")
                 .with(host("customer.localhost"))
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "CUSTOMER")
                 .session(authenticatedSession))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.email").value(customer.getEmail()))
@@ -158,9 +165,100 @@ class LoginHandoffTests {
                 .with(host("customer.localhost"))
                 .session(authenticatedSession)
                 .cookie(refreshedCsrf.cookie())
-                .header("X-XSRF-TOKEN", refreshedCsrf.token()))
+                .header("X-XSRF-TOKEN", refreshedCsrf.token())
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "CUSTOMER"))
             .andExpect(status().isOk());
         assertTrue(authenticatedSession.isInvalid());
+    }
+
+    @Test
+    void portalSessionsCanShareOneBrowserSessionAndLogoutIndependently() throws Exception {
+        Account customer = newAccount(AccountRole.CUSTOMER, "ValidPassword!2026");
+        Account vendor = newAccount(AccountRole.VENDOR, "ValidPassword!2026", "verified");
+        Account admin = newAccount(AccountRole.ADMIN, "ValidPassword!2026");
+        Csrf customerCsrf = csrfFor(mockMvc, "customer.localhost");
+        String customerTicket = ticketFrom(handoffService.issue(customer).redirectUrl());
+
+        MvcResult customerExchange = mockMvc.perform(post("/api/auth/exchange")
+                .with(host("customer.localhost"))
+                .cookie(customerCsrf.cookie())
+                .header("X-XSRF-TOKEN", customerCsrf.token())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(new HandoffExchangeRequest(customerTicket))))
+            .andExpect(status().isOk())
+            .andReturn();
+        MockHttpSession sharedSession =
+            (MockHttpSession) customerExchange.getRequest().getSession(false);
+        assertNotNull(sharedSession);
+
+        Csrf vendorCsrf = csrfFor(mockMvc, "vendor.localhost");
+        String vendorTicket = ticketFrom(handoffService.issue(vendor).redirectUrl());
+        mockMvc.perform(post("/api/auth/exchange")
+                .with(host("vendor.localhost"))
+                .session(sharedSession)
+                .cookie(vendorCsrf.cookie())
+                .header("X-XSRF-TOKEN", vendorCsrf.token())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(new HandoffExchangeRequest(vendorTicket))))
+            .andExpect(status().isOk());
+
+        Csrf adminCsrf = csrfFor(mockMvc, "admin.localhost");
+        String adminTicket = ticketFrom(handoffService.issue(admin).redirectUrl());
+        mockMvc.perform(post("/api/auth/exchange")
+                .with(host("admin.localhost"))
+                .session(sharedSession)
+                .cookie(adminCsrf.cookie())
+                .header("X-XSRF-TOKEN", adminCsrf.token())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(new HandoffExchangeRequest(adminTicket))))
+            .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/auth/me")
+                .with(host("customer.localhost"))
+                .session(sharedSession)
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "CUSTOMER"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value(customer.getEmail()));
+        mockMvc.perform(get("/api/auth/me")
+                .with(host("vendor.localhost"))
+                .session(sharedSession)
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "VENDOR"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value(vendor.getEmail()));
+        mockMvc.perform(get("/api/auth/me")
+                .with(host("admin.localhost"))
+                .session(sharedSession)
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "ADMIN"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value(admin.getEmail()));
+
+        Csrf logoutCsrf = csrfFor(mockMvc, "vendor.localhost");
+        mockMvc.perform(post("/api/auth/logout")
+                .with(host("vendor.localhost"))
+                .session(sharedSession)
+                .cookie(logoutCsrf.cookie())
+                .header("X-XSRF-TOKEN", logoutCsrf.token())
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "VENDOR"))
+            .andExpect(status().isOk());
+
+        assertFalse(sharedSession.isInvalid());
+        mockMvc.perform(get("/api/auth/me")
+                .with(host("customer.localhost"))
+                .session(sharedSession)
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "CUSTOMER"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value(customer.getEmail()));
+        mockMvc.perform(get("/api/auth/me")
+                .with(host("admin.localhost"))
+                .session(sharedSession)
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "ADMIN"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value(admin.getEmail()));
+        mockMvc.perform(get("/api/auth/me")
+                .with(host("vendor.localhost"))
+                .session(sharedSession)
+                .header(PortalSecurityContextRepository.PORTAL_ROLE_HEADER, "VENDOR"))
+            .andExpect(status().isUnauthorized());
     }
 
     @Test

@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // this is the GET STARTED button (found by the id="getStartedBtn" in index.html)
   const getStartedBtn = document.getElementById("getStartedBtn");
   getStartedBtn.href = window.ISKOEATS_LOGIN_URL ||
-    "http://auth.localhost:5500/Login/index.html";
+    new URL("/Login/index.html", window.location.origin).href;
 
   window.addEventListener("pageshow", () => {
     getStartedBtn.classList.remove("is-loading");

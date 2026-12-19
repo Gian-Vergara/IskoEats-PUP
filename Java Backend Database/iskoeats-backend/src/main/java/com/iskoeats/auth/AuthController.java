@@ -123,7 +123,11 @@ public class AuthController {
             securityContextRepository.saveContext(context, servletRequest, servletResponse);
 
             HttpSession session = servletRequest.getSession(false);
-            Object storedContext = session == null ? null : session.getAttribute("SPRING_SECURITY_CONTEXT");
+            Object storedContext = session == null
+                ? null
+                : session.getAttribute(PortalSecurityContextRepository.sessionContextAttributeName(
+                    principal.account().getRole()
+                ));
             boolean contextPresent = storedContext instanceof SecurityContext;
             boolean authenticated = storedContext instanceof SecurityContext savedContext
                 && savedContext.getAuthentication() != null

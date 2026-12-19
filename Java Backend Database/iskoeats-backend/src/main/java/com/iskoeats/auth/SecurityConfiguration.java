@@ -1,6 +1,7 @@
 package com.iskoeats.auth;
 
 import com.iskoeats.accounts.AccountRepository;
+import com.iskoeats.accounts.AccountRole;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +26,6 @@ import org.springframework.security.web.authentication.session.SessionAuthentica
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -66,7 +66,7 @@ public class SecurityConfiguration {
 
     @Bean
     SecurityContextRepository securityContextRepository() {
-        return new HttpSessionSecurityContextRepository();
+        return new PortalSecurityContextRepository();
     }
 
     @Bean
@@ -126,9 +126,12 @@ public class SecurityConfiguration {
                     if ("GET".equals(request.getMethod())
                         && request.getRequestURI().endsWith("/api/auth/me")) {
                         HttpSession session = request.getSession(false);
-                        Object storedContext = session == null
+                        AccountRole role = PortalSecurityContextRepository.resolveRole(request);
+                        Object storedContext = session == null || role == null
                             ? null
-                            : session.getAttribute("SPRING_SECURITY_CONTEXT");
+                            : session.getAttribute(
+                                PortalSecurityContextRepository.sessionContextAttributeName(role)
+                            );
                         boolean contextPresent = storedContext instanceof SecurityContext;
                         boolean authenticated = storedContext instanceof SecurityContext savedContext
                             && savedContext.getAuthentication() != null
@@ -149,6 +152,7 @@ public class SecurityConfiguration {
             )
             .logout(logout -> logout
                 .logoutUrl("/api/auth/logout")
+                .invalidateHttpSession(false)
                 .logoutSuccessHandler((request, response, authentication) ->
                     response.setStatus(200)
                 )
@@ -168,7 +172,12 @@ public class SecurityConfiguration {
             .filter(origin -> !origin.isEmpty())
             .toList());
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Accept", "Content-Type", "X-XSRF-TOKEN"));
+        configuration.setAllowedHeaders(List.of(
+            "Accept",
+            "Content-Type",
+            "X-XSRF-TOKEN",
+            PortalSecurityContextRepository.PORTAL_ROLE_HEADER
+        ));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

@@ -14,6 +14,8 @@
     window.ISKOEATS_API_BASE = API_BASE_URL;
     window.ISKOEATS_LOGIN_URL = LOGIN_URL;
     const DEMO_STORAGE_KEY = "iskoeats.admin.demo.v1";
+    const PORTAL_ROLE_HEADER = "X-ISKOEATS-PORTAL";
+    let activePortalRole = null;
 
     function redirectToLogin(reason) {
         const loginPage = new URL(LOGIN_URL);
@@ -314,9 +316,13 @@
     }
 
     async function getCsrfToken() {
+        const headers = { Accept: "application/json" };
+        if (activePortalRole) {
+            headers[PORTAL_ROLE_HEADER] = activePortalRole;
+        }
         const response = await fetch(API_BASE_URL + "/auth/csrf", {
             credentials: "include",
-            headers: { Accept: "application/json" }
+            headers: headers
         });
         const data = await readResponse(response);
 
@@ -365,6 +371,9 @@
 
         if (["GET", "HEAD", "OPTIONS"].indexOf(method) === -1) {
             headers["X-XSRF-TOKEN"] = await getCsrfToken();
+        }
+        if (activePortalRole) {
+            headers[PORTAL_ROLE_HEADER] = activePortalRole;
         }
 
         requestOptions.method = method;
@@ -415,6 +424,11 @@
     }
 
     async function requireRole(role) {
+        if (["ADMIN", "CUSTOMER", "VENDOR"].indexOf(role) === -1) {
+            throw new TypeError("The requested portal role is invalid.");
+        }
+        activePortalRole = role;
+
         if (isDemoMode()) {
             document.documentElement.classList.remove("auth-pending");
             if (role !== "ADMIN") {
