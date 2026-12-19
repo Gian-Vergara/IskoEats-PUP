@@ -33,6 +33,8 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfiguration {
+    private static final Logger log = LoggerFactory.getLogger(SecurityConfiguration.class);
+
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(12);
@@ -68,6 +70,8 @@ public class SecurityConfiguration {
     CookieCsrfTokenRepository csrfTokenRepository(
         @Value("${APP_CSRF_COOKIE_SAME_SITE:}") String csrfCookieSameSite
     ) {
+        log.info("CSRF_DIAG sameSiteValue={}",
+            csrfCookieSameSite.isBlank() ? "blank" : "nonblank");
         CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         if (!csrfCookieSameSite.isBlank()) {
             repository.setCookieCustomizer(cookie -> cookie
