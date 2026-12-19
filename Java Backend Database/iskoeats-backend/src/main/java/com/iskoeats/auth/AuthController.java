@@ -4,12 +4,14 @@ import com.iskoeats.accounts.AccountResponse;
 import com.iskoeats.accounts.AccountRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -119,6 +121,16 @@ public class AuthController {
             context.setAuthentication(authentication);
             SecurityContextHolder.setContext(context);
             securityContextRepository.saveContext(context, servletRequest, servletResponse);
+
+            HttpSession session = servletRequest.getSession(false);
+            Object storedContext = session == null ? null : session.getAttribute("SPRING_SECURITY_CONTEXT");
+            boolean contextPresent = storedContext instanceof SecurityContext;
+            boolean authenticated = storedContext instanceof SecurityContext savedContext
+                && savedContext.getAuthentication() != null
+                && savedContext.getAuthentication().isAuthenticated()
+                && !(savedContext.getAuthentication() instanceof AnonymousAuthenticationToken);
+            log.info("SESSION_DIAG event=exchange_saved sessionPresent={} contextPresent={} authenticated={}",
+                session != null, contextPresent, authenticated);
 
             return ResponseEntity.ok(AccountResponse.from(principal.account()));
         } catch (AuthenticationException exception) {

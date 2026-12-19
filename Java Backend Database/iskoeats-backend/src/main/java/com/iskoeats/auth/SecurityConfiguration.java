@@ -1,6 +1,7 @@
 package com.iskoeats.auth;
 
 import com.iskoeats.accounts.AccountRepository;
+import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -8,9 +9,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -119,9 +122,27 @@ public class SecurityConfiguration {
                 .anyRequest().denyAll()
             )
             .exceptionHandling(exceptions -> exceptions
-                .authenticationEntryPoint((request, response, exception) ->
-                    response.sendError(401, "Authentication is required.")
-                )
+                .authenticationEntryPoint((request, response, exception) -> {
+                    if ("GET".equals(request.getMethod())
+                        && request.getRequestURI().endsWith("/api/auth/me")) {
+                        HttpSession session = request.getSession(false);
+                        Object storedContext = session == null
+                            ? null
+                            : session.getAttribute("SPRING_SECURITY_CONTEXT");
+                        boolean contextPresent = storedContext instanceof SecurityContext;
+                        boolean authenticated = storedContext instanceof SecurityContext savedContext
+                            && savedContext.getAuthentication() != null
+                            && savedContext.getAuthentication().isAuthenticated()
+                            && !(savedContext.getAuthentication() instanceof AnonymousAuthenticationToken);
+                        log.info(
+                            "SESSION_DIAG event=me_unauthorized sessionPresent={} contextPresent={} authenticated={}",
+                            session != null,
+                            contextPresent,
+                            authenticated
+                        );
+                    }
+                    response.sendError(401, "Authentication is required.");
+                })
                 .accessDeniedHandler((request, response, exception) ->
                     response.sendError(403, "You are not allowed to perform this action.")
                 )
