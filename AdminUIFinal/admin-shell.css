@@ -288,3 +288,72 @@ html.embedded-page #Sidebar {
     75% { transform: rotate(-8deg); }
     100% { transform: rotate(0deg); }
 }
+
+
+
+/* =====================================================================
+   MOBILE VIEW
+   Navbar and sidebar adjustments for phones and small tablets. Desktop
+   styles above are unchanged; everything below only applies at 768px
+   and under.
+   ===================================================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: 56px;
+        padding: 0 12px;
+    }
+
+    .navtext {
+        font-size: 22px;
+    }
+
+    #Pagelogo {
+        max-width: 28px;
+        max-height: 28px;
+        margin-right: 6px;
+    }
+
+    /* Sidebar stays off-canvas, but never covers the whole screen */
+    #Sidebar {
+        width: min(240px, 80vw);
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    #AnotherText {
+        font-size: 17px;
+    }
+
+    /* Larger touch targets for the sidebar links */
+    #Homepage,
+    #map,
+    #inbox {
+        padding: 10px 12px;
+    }
+
+    #sidebarcontents a .side-options {
+        font-size: 16px;
+    }
+
+    #Logout {
+        padding-bottom: 80px;
+    }
+
+    #Logoutbtn {
+        font-size: 18px;
+        padding: 8px 22px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .navtext {
+        font-size: 20px;
+    }
+
+    #Sidebar {
+        width: min(220px, 85vw);
+    }
+}

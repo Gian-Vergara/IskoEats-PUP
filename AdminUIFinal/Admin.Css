@@ -1733,3 +1733,484 @@ body.vendor-mode #approvalcontainer {
     box-shadow: 0px 0px 13px 0px white;
     transform: scale(1.05);
 }
+
+
+
+/* =====================================================================
+   MOBILE VIEW
+   Override layer for phones and small tablets. Desktop styles above are
+   left as they are; everything below only applies at 768px and under.
+   ===================================================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* ---------- Navbar ---------- */
+
+    .navbar {
+        height: 56px;
+        padding: 0 12px;
+    }
+
+    .navtext {
+        font-size: 22px;
+    }
+
+    #Pagelogo {
+        max-width: 28px;
+        max-height: 28px;
+        margin-right: 6px;
+    }
+
+    /* Sidebar stays off-canvas, but never wider than most of the screen */
+    #Sidebar {
+        width: min(240px, 80vw);
+    }
+
+    /* ---------- Statistics cards: stacked instead of side by side ---------- */
+
+    .statscontainer {
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 80px 16px 0;
+    }
+
+    .Cont {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 340px;
+        min-height: 0;
+    }
+
+    .staticon {
+        width: 56px;
+        height: 56px;
+        padding: 8px;
+    }
+
+    .statnum {
+        font-size: 24px;
+    }
+
+    .statsdes {
+        font-size: 16px;
+    }
+
+    /* ---------- Toolbar: search on top, controls below ---------- */
+
+    #admin-list-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin: 22px auto 0;
+        padding: 0 12px;
+        gap: 12px;
+    }
+
+    /* flex-basis 500px would act as a height in a column layout */
+    #admin-search {
+        flex: 0 0 auto;
+    }
+
+    #admin-search-container {
+        max-width: 100%;
+    }
+
+    #admin-search-input {
+        font-size: 16px; /* stops iOS zooming in on focus */
+    }
+
+    #admin-list-label {
+        font-size: 22px;
+    }
+
+    #account-controls {
+        width: 100%;
+        margin: 0;
+        gap: 10px;
+    }
+
+    #account-type-select {
+        flex: 0 0 40%;
+        width: auto;
+        min-width: 0;
+        height: 44px;
+    }
+
+    #Buttonforstudents {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        padding-left: 12px;
+        padding-right: 12px;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    /* ---------- Customer list: cards instead of a six-column table ---------- */
+
+    #approvalcontainer {
+        margin-top: 12px;
+    }
+
+    #innerapprovalcontainer {
+        width: calc(100% - 24px);
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        margin: 0 12px 16px;
+        padding: 12px 0;
+        border-radius: 18px;
+    }
+
+    /* Column headings are not needed when every card shows its own labels */
+    #Table {
+        display: none;
+    }
+
+    #approvalcontainer #customerinfo,
+    #approvalcontainer .customerinfo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 4px 10px;
+        height: auto;
+        margin: 0 10px 10px;
+        padding: 12px 14px;
+        font-size: 15px;
+        overflow: visible;
+    }
+
+    #approvalcontainer .customerinfo > .Nameinfo,
+    #approvalcontainer .customerinfo > .Emailinfo,
+    #approvalcontainer .customerinfo > .Idinfo {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    #approvalcontainer .customerinfo > :nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    #approvalcontainer .customerinfo > :nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 14px;
+        color: #4b3b3b;
+    }
+
+    #approvalcontainer .customerinfo > :nth-child(3) {
+        grid-column: 1;
+        grid-row: 3;
+        font-size: 14px;
+    }
+
+    #approvalcontainer .customerinfo > :nth-child(4) {
+        grid-column: 1;
+        grid-row: 4;
+        font-size: 13px;
+    }
+
+    #approvalcontainer .customerinfo > :nth-child(5) {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        margin: 0;
+    }
+
+    #approvalcontainer .customerinfo > :nth-child(6) {
+        grid-column: 2;
+        grid-row: 4;
+        justify-self: end;
+        margin: 0;
+    }
+
+    #approvalcontainer .student-report {
+        font-size: 20px;
+        padding: 4px;
+    }
+
+    #approvalcontainer .customerinfo .edit-student {
+        margin: 0;
+        padding: 7px 14px;
+        font-size: 15px;
+    }
+
+    /* ---------- Vendor list: cards instead of an eight-column row ---------- */
+
+    #vendorcontainer {
+        margin-top: 12px;
+    }
+
+    #innervendorcontainer {
+        width: calc(100% - 24px);
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        margin: 0 12px 16px;
+        padding: 12px 0;
+        border-radius: 18px;
+    }
+
+    .vendor-head {
+        display: none;
+    }
+
+    #vendorcontainer .vendor-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        gap: 8px;
+        height: auto;
+        margin: 0 10px 10px;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    /* Clear the desktop percentage margins that were tuned for columns */
+    #vendorcontainer .vendor-row > * {
+        margin: 0;
+    }
+
+    #vendorcontainer .vendor-row .vendor-owner,
+    #vendorcontainer .vendor-row .vendor-email,
+    #vendorcontainer .vendor-row .vendor-stall {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        overflow: visible;
+        text-overflow: clip;
+        grid-column: 1 / -1;
+    }
+
+    #vendorcontainer .vendor-row .vendor-owner {
+        grid-row: 1;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    #vendorcontainer .vendor-row .vendor-email {
+        grid-row: 2;
+        font-size: 14px;
+        color: #4b3b3b;
+    }
+
+    #vendorcontainer .vendor-row .vendor-stall {
+        grid-row: 3;
+        font-size: 14px;
+    }
+
+    #vendorcontainer .vendor-row .vendor-status {
+        grid-column: 1 / span 2;
+        grid-row: 4;
+        justify-self: start;
+    }
+
+    #vendorcontainer .vendor-row .vendor-report {
+        grid-column: 3;
+        grid-row: 4;
+        justify-self: end;
+        font-size: 20px;
+        padding: 4px;
+    }
+
+    #vendorcontainer .vendor-row .vendor-history,
+    #vendorcontainer .vendor-row .vendor-documents,
+    #vendorcontainer .vendor-row #documents,
+    #vendorcontainer .vendor-row .edit-vendor {
+        grid-row: 5;
+        justify-self: stretch;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 14px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    #vendorcontainer .vendor-row .vendor-history {
+        grid-column: 1;
+    }
+
+    #vendorcontainer .vendor-row .vendor-documents,
+    #vendorcontainer .vendor-row #documents {
+        grid-column: 2;
+    }
+
+    #vendorcontainer .vendor-row .edit-vendor {
+        grid-column: 3;
+    }
+
+    /* ---------- Add / edit forms: fit the screen ---------- */
+
+    #innereditstudentcontainer,
+    #innereditvendorcontainer,
+    #inneraddvendorcontainer {
+        width: calc(100vw - 24px);
+        max-width: 380px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .text {
+        font-size: 17px;
+        margin-top: 8px;
+    }
+
+    .inputbox {
+        height: 40px;
+        padding: 6px 8px;
+    }
+
+    .inputbox2 {
+        width: 100%;
+        height: 44px;
+    }
+
+    .password-label-row {
+        flex-wrap: wrap;
+        row-gap: 2px;
+    }
+
+    .password-requirement {
+        white-space: normal;
+        text-align: left;
+        font-size: 12px;
+    }
+
+    /* Cancel / Save rows sit at the bottom, pushed to the right */
+    #selection,
+    .vendor-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        margin-left: 0;
+        margin-top: 24px;
+    }
+
+    /* Edit forms: Save full width, Cancel and Delete share the next row */
+    #selection.edit-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin: 22px 0 0;
+    }
+
+    #selection.edit-form-actions .btnselect {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    #selection.edit-form-actions .edit-delete-button {
+        width: 100% !important;
+    }
+
+    .edit-secondary-actions {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .edit-secondary-actions .btnselect {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    /* ---------- Report (paper plane) popup ---------- */
+
+    #innerblock {
+        width: calc(100vw - 32px);
+        max-width: 500px;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+
+    #reporttext {
+        font-size: 24px;
+        margin: 0 6px;
+    }
+
+    #chatbox {
+        height: 22vh;
+        margin: 0 6px;
+    }
+
+    .report-actions {
+        margin: 0 6px;
+        gap: 12px;
+    }
+
+    #send,
+    #scrap {
+        width: auto;
+        min-width: 96px;
+        font-size: 18px;
+    }
+
+    /* ---------- Documents and food history popups ---------- */
+
+    .vendor-documents-modal,
+    .vendor-food-history-modal {
+        padding: 12px;
+    }
+
+    .vendor-documents-dialog,
+    .vendor-food-history-dialog {
+        height: min(72vh, 560px);
+        padding: 18px;
+    }
+
+    .vendor-documents-title {
+        font-size: 24px;
+    }
+
+    .vendor-documents-vendor {
+        font-size: 16px;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+
+    .navtext {
+        font-size: 20px;
+    }
+
+    #account-type-select {
+        flex-basis: 42%;
+        font-size: 14px;
+    }
+
+    #Buttonforstudents {
+        font-size: 15px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    #vendorcontainer .vendor-row .vendor-history,
+    #vendorcontainer .vendor-row .vendor-documents,
+    #vendorcontainer .vendor-row #documents,
+    #vendorcontainer .vendor-row .edit-vendor {
+        font-size: 13px;
+        padding: 8px 4px;
+    }
+
+    .staticon {
+        width: 48px;
+        height: 48px;
+    }
+}

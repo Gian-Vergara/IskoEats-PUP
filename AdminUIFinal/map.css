@@ -417,3 +417,165 @@
 html.embedded-page .admin-map-page {
     margin-top: 22px;
 }
+
+
+/* =====================================================================
+   MOBILE VIEW
+   Override layer for phones and small tablets. Desktop styles above are
+   left as they are; everything below only applies at 768px and under.
+   ===================================================================== */
+
+@media (max-width: 768px) {
+
+    .admin-map-page {
+        box-sizing: border-box;
+        width: calc(100% - 24px);
+        margin: 80px auto 24px;
+    }
+
+    .map-page-header {
+        margin-bottom: 12px;
+    }
+
+    .map-page-header h1 {
+        font-size: 24px;
+    }
+
+    .map-page-header p {
+        font-size: 14px;
+    }
+
+    /* Let the map use more of the card's width on a phone */
+    .map-card {
+        max-width: 100%;
+        border-radius: 16px;
+    }
+
+    .map-wrap {
+        width: 96%;
+    }
+
+    .map-message {
+        width: min(86%, 320px);
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    /* Bigger touch target around each pin */
+    .hotspot {
+        width: 48px;
+        height: 48px;
+    }
+
+    .hotspot::after {
+        inset: 12px;
+    }
+
+    .hotspot-pin {
+        top: 12px;
+        left: 14px;
+    }
+
+    /* Pins are tapped, not hovered, so keep the label out of the way */
+    .hotspot:hover .hotspot-label {
+        display: none;
+    }
+
+    .hotspot:focus-visible .hotspot-label {
+        display: block;
+    }
+
+    /* Dialogs sit on the screen with room to scroll */
+    .map-modal {
+        padding: 12px;
+    }
+
+    .map-dialog,
+    .menu-dialog {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .map-dialog h2 {
+        font-size: 20px;
+    }
+
+    .map-dialog select {
+        font-size: 16px; /* stops iOS zooming in on focus */
+        min-height: 44px;
+    }
+
+    /* Action buttons wrap rather than overflow; touch-sized */
+    .map-dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .map-dialog-actions button {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+
+    .button-danger {
+        margin-right: 0;
+        flex: 1 1 100%;
+    }
+
+    .map-dialog-actions .button-secondary,
+    .map-dialog-actions .button-primary {
+        flex: 1 1 0;
+    }
+
+    .dialog-close {
+        width: 44px;
+        height: 44px;
+        top: 6px;
+        right: 6px;
+    }
+
+    .vendor-food-card {
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .vendor-food-image {
+        width: 92px;
+        height: 92px;
+    }
+
+    .vendor-food-info h3 {
+        font-size: 16px;
+    }
+
+    .map-toast {
+        bottom: 16px;
+        font-size: 14px;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+
+    .map-page-header h1 {
+        font-size: 21px;
+    }
+
+    .vendor-food-card {
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .vendor-food-image {
+        width: 74px;
+        height: 74px;
+    }
+
+    .vendor-food-info p {
+        font-size: 12px;
+    }
+}
