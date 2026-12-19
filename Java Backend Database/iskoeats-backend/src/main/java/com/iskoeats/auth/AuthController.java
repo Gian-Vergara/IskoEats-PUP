@@ -5,6 +5,8 @@ import com.iskoeats.accounts.AccountRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +32,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+    private static final Logger log = LoggerFactory.getLogger(AuthController.class);
+
     private final AuthenticationManager authenticationManager;
     private final AccountRepository accounts;
     private final LoginHandoffService handoffs;
@@ -75,6 +79,7 @@ public class AuthController {
         @RequestParam String email,
         @RequestParam String password
     ) {
+        log.info("AUTH_DIAG event=login_controller_entered");
         try {
             Authentication authentication = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(email, password)
