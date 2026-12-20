@@ -227,7 +227,7 @@
                     <input type="password" id="editstudentpassword" class="inputbox" aria-describedby="editstudentpasswordhelp">
                     <i id="eyevieweditstudent" class="fa-regular fa-eye-slash" role="button" tabindex="0" aria-label="Show password" aria-pressed="false"></i>
                 </div>
-                <div id = "StudentNumber1" class = "text">Student Number</div>
+                <div id = "StudentNumber1" class = "text">User ID</div>
                 <input type = "text" id = "studentid" class = "inputbox">
 
                 <div id="selection" class="edit-form-actions">
@@ -250,7 +250,7 @@
                 <div id = "Table">
                     <span>NAME</span>
                     <span id = "EMAIL">EMAIL</span>
-                    <span id = "STUDNO">STUDENT NO.</span>
+                    <span id = "STUDNO">USER ID</span>
                     <span id = "DATEADDED">DATE ADDED</span>
                 </div>
 
@@ -427,11 +427,12 @@
      <span id = "block">
         <span id = "innerblock">
             <form id = "Form">
-                <h2 id = "reporttext">SEND REPORT</h2>
-                <textarea id = "chatbox" name = "message" rows="5" cols="50" placeholder="Message" style="resize: none;"></textarea>
+                <h2 id = "reporttext">SEND VENDOR NOTICE</h2>
+                <p id="notice-recipient">Choose a vendor's paper-plane icon to send them a notice.</p>
+                <textarea id = "chatbox" name = "message" rows="5" cols="50" maxlength="4000" placeholder="Write a message for the vendor..." style="resize: none;"></textarea>
                 <div class="report-actions">
-                    <button type="button" id = "scrap"  class="reportbtn">Scrap</button>
-                    <button type="button" id = "send" class="reportbtn">Submit</button>
+                    <button type="button" id = "scrap" class="reportbtn">Cancel</button>
+                    <button type="button" id = "send" class="reportbtn" disabled>Send notice</button>
                 </div>
             </form>
         </span>

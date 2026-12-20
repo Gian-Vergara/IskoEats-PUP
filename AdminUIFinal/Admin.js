@@ -1398,28 +1398,85 @@ const innerblock = document.getElementById("innerblock");
 const Form = document.getElementById("Form");
 const scrap = document.getElementById("scrap");
 const send = document.getElementById("send");
+const noticeRecipient = document.getElementById("notice-recipient");
+const chatbox = document.getElementById("chatbox");
+let noticeVendorId = null;
+
+function closeAdminNoticeComposer() {
+    block.classList.remove("pop");
+    noticeVendorId = null;
+    chatbox.value = "";
+    send.disabled = true;
+    noticeRecipient.textContent = "Choose a vendor's paper-plane icon to send them a notice.";
+}
 
 document.addEventListener("click", function(event){
     if (!(event.target instanceof Element)) {
         return;
     }
 
-    if (event.target.closest(".vendor-report, .student-report")) {
+    const vendorReport = event.target.closest(".vendor-report");
+    if (vendorReport) {
+        const row = vendorReport.closest(".vendor-row");
+        if (!row || !/^\d+$/.test(row.dataset.accountId || "")) {
+            alert("Unable to identify this vendor account.");
+            return;
+        }
+        noticeVendorId = row.dataset.accountId;
+        noticeRecipient.textContent =
+            "To: " + row.querySelector(".vendor-owner").textContent.trim() +
+            " (" + row.querySelector(".vendor-stall").textContent.trim() + ")";
+        chatbox.value = "";
+        send.disabled = false;
         block.classList.add("pop");
+        chatbox.focus();
+        return;
+    }
+
+    if (event.target.closest(".student-report")) {
+        alert("Admin notices can currently be sent to vendors only.");
     }
 });
 
-scrap.addEventListener("click", function(){
-    block.classList.remove("pop");
+scrap.addEventListener("click", function() {
+    closeAdminNoticeComposer();
 });
 
-send.addEventListener("click", function(){
-    block.classList.remove("pop");
+send.addEventListener("click", async function() {
+    if (!noticeVendorId) {
+        alert("Select a vendor using the paper-plane icon before sending a notice.");
+        return;
+    }
+
+    const message = chatbox.value.trim();
+    if (!message) {
+        alert("Write a message before sending the notice.");
+        chatbox.focus();
+        return;
+    }
+
+    send.disabled = true;
+    scrap.disabled = true;
+    try {
+        await IskoEatsAuth.api(
+            "/admin/vendors/" + encodeURIComponent(noticeVendorId) + "/notices",
+            { method: "POST", body: { message: message } }
+        );
+        closeAdminNoticeComposer();
+        alert("Notice sent. It will remain available for 24 hours unless the vendor dismisses it.");
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        scrap.disabled = false;
+        if (block.classList.contains("pop")) {
+            send.disabled = !noticeVendorId;
+        }
+    }
 });
 
 block.addEventListener("click", function(event){
     if (event.target === block) {
-        block.classList.remove("pop");
+        closeAdminNoticeComposer();
     }
 });
 

@@ -167,7 +167,101 @@ async function loadDocuments() {
   renderDocumentChecklist();
   return docs;
 }
-window.IskoEats = { orders, setVendor, loadFoods, loadDocuments, loadProfile, loadOrders, refreshAccount };
+async function loadAdminNotices() {
+  const savedNotices = await IskoEatsAuth.api('/vendor/notices');
+  if (!Array.isArray(savedNotices)) {
+    throw new TypeError('The admin notice response is invalid.');
+  }
+  savedNotices.forEach(notice => {
+    if (
+      !notice ||
+      !Number.isSafeInteger(notice.id) ||
+      typeof notice.message !== 'string' ||
+      typeof notice.createdAt !== 'string' ||
+      Number.isNaN(new Date(notice.createdAt).getTime()) ||
+      typeof notice.expiresAt !== 'string' ||
+      Number.isNaN(new Date(notice.expiresAt).getTime())
+    ) {
+      throw new TypeError('The server returned an invalid admin notice.');
+    }
+  });
+
+  const activeNotices = savedNotices.filter(notice =>
+    new Date(notice.expiresAt).getTime() > Date.now()
+  );
+  const activeIds = new Set(activeNotices.map(notice => String(notice.id)));
+  const container = $('adminNoticeToasts');
+  Array.from(container.children).forEach(item => {
+    if (!activeIds.has(item.dataset.noticeId)) item.remove();
+  });
+
+  activeNotices.forEach(notice => {
+    const noticeId = String(notice.id);
+    if (container.querySelector('[data-notice-id="' + noticeId + '"]')) return;
+
+    const card = document.createElement('article');
+    card.className = 'admin-notice-toast';
+    card.dataset.noticeId = noticeId;
+
+    const header = document.createElement('div');
+    header.className = 'admin-notice-header';
+
+    const title = document.createElement('div');
+    title.className = 'admin-notice-title';
+
+    const bell = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    bell.classList.add('admin-notice-icon');
+    bell.setAttribute('viewBox', '0 0 24 24');
+    bell.setAttribute('aria-hidden', 'true');
+
+    const bellShape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    bellShape.setAttribute(
+      'd',
+      'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'
+    );
+    bellShape.setAttribute('fill', 'none');
+    bellShape.setAttribute('stroke', 'currentColor');
+    bellShape.setAttribute('stroke-width', '2');
+    bellShape.setAttribute('stroke-linecap', 'round');
+    bellShape.setAttribute('stroke-linejoin', 'round');
+    bell.appendChild(bellShape);
+
+    const sender = document.createElement('strong');
+    sender.textContent = 'From Admin';
+    title.append(bell, sender);
+
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.className = 'admin-notice-dismiss';
+    dismiss.setAttribute('aria-label', 'Dismiss admin notice');
+    dismiss.textContent = '×';
+    dismiss.addEventListener('click', async () => {
+      dismiss.disabled = true;
+      try {
+        await IskoEatsAuth.api(
+          '/vendor/notices/' + encodeURIComponent(noticeId),
+          { method: 'DELETE' }
+        );
+        card.remove();
+      } catch (error) {
+        console.error('Unable to dismiss admin notice.', error);
+        toast(error.message || 'Unable to dismiss this notice.');
+        dismiss.disabled = false;
+      }
+    });
+
+    const message = document.createElement('p');
+    message.className = 'admin-notice-message';
+    message.textContent = notice.message;
+
+    header.append(title, dismiss);
+    card.append(header, message);
+    container.appendChild(card);
+  });
+}
+window.IskoEats = {
+  orders, setVendor, loadFoods, loadDocuments, loadProfile, loadOrders, refreshAccount, loadAdminNotices
+};
 const stall = { gcash: '', name: '', desc: '', hours: '', number: null, verified: false };
 let currentPage = 'map';
 let pendingImage = '';

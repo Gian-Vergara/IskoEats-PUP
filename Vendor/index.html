@@ -258,7 +258,8 @@
   </section>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="adminNoticeToasts" class="admin-notice-toasts" role="region" aria-label="Notices from admin" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="../auth.js"></script>
 <script src="script.js"></script>
 <script>
@@ -288,6 +289,19 @@
         .finally(scheduleVendorAccountRefresh);
     }, 15000);
   }
+  function scheduleVendorNoticeRefresh() {
+    window.setTimeout(function() {
+      if (document.visibilityState !== "visible") {
+        scheduleVendorNoticeRefresh();
+        return;
+      }
+      IskoEats.loadAdminNotices()
+        .catch(function(error) {
+          console.error("Unable to refresh admin notices.", error);
+        })
+        .finally(scheduleVendorNoticeRefresh);
+    }, 15000);
+  }
 
   IskoEatsAuth.requireRole("VENDOR")
     .then(function(account) {
@@ -295,7 +309,8 @@
       IskoEats.setVendor(account);
       scheduleVendorOrderRefresh();
       scheduleVendorAccountRefresh();
-      var requests = [IskoEats.loadOrders()];
+      scheduleVendorNoticeRefresh();
+      var requests = [IskoEats.loadOrders(), IskoEats.loadAdminNotices()];
       if (!account.deletionScheduledAt) {
         requests.push(IskoEats.loadDocuments(), IskoEats.loadProfile());
         if (account.status === "verified") requests.push(IskoEats.loadFoods());

@@ -147,6 +147,27 @@ body.bg-red{background-image:url(assets/bg_blur_red.jpg)}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80}
 .toast.show{opacity:1}
+.admin-notice-toasts{position:fixed;right:18px;bottom:18px;z-index:110;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:min(360px,calc(100vw - 24px));pointer-events:none}
+.admin-notice-toast{width:100%;padding:14px 16px;border:1px solid #e6e1e2;border-radius:12px;background:#fff;color:#252525;box-shadow:0 6px 24px rgba(0,0,0,.24);pointer-events:auto}
+.admin-notice-header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--maroon);font-size:14px}
+.admin-notice-title{display:flex;align-items:center;gap:8px}
+.admin-notice-icon{width:22px;height:22px;flex:0 0 22px;animation:admin-notice-bell-shake 1s linear infinite;transform-origin:50% 15%}
+@keyframes admin-notice-bell-shake{0%,100%{transform:rotate(0)}10%,30%,50%,70%,90%{transform:rotate(-12deg)}20%,40%,60%,80%{transform:rotate(12deg)}}
+.admin-notice-dismiss{width:30px;height:30px;border-radius:50%;color:#555;font-size:24px;line-height:1}
+.admin-notice-dismiss:hover{background:#f1e7e9;color:#7a1a2c}
+.admin-notice-dismiss:disabled{opacity:.55;cursor:wait}
+.admin-notice-message{margin-top:5px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;max-height:45vh;overflow-y:auto}
+@media(prefers-reduced-motion:reduce){.admin-notice-icon{animation:none}}
+@media(max-width:600px){
+  .admin-notice-toasts{
+    right:max(12px,env(safe-area-inset-right,0px));
+    bottom:max(12px,env(safe-area-inset-bottom,0px));
+    width:min(360px,calc(100% - max(24px,env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px) + 24px)));
+  }
+  .admin-notice-toast{padding:12px 14px}
+  .admin-notice-dismiss{width:40px;height:40px;font-size:28px}
+  .admin-notice-message{max-height:40vh}
+}
 
 /* =====================================================================
 UPGRADES: layout, background, modal, mobile + desktop, polish
