@@ -18,7 +18,7 @@ public record FoodRequest(
     @NotBlank @Size(max = 46) String desc,
     @NotNull @DecimalMin("0.01") @DecimalMax("99999999.99") @Digits(integer = 8, fraction = 2)
     BigDecimal price,
-    @Min(0) @Max(1000000) int stock,
+    @Min(0) @Max(FoodRequest.MAX_STOCK) int stock,
     @NotBlank
     @Size(max = 3500000)
     @Pattern(regexp = "^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$")
@@ -28,4 +28,5 @@ public record FoodRequest(
     boolean vegan,
     boolean on
 ) {
+    public static final int MAX_STOCK = 9999;
 }

@@ -309,6 +309,7 @@
             const error = new Error(message);
             error.status = response.status;
             error.code = data && typeof data.code === "string" ? data.code : null;
+            error.vendorId = Number.isSafeInteger(data && data.vendorId) ? data.vendorId : null;
             throw error;
         }
 

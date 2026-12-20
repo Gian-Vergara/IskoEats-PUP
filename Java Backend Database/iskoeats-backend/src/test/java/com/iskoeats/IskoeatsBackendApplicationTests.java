@@ -74,6 +74,40 @@ class IskoeatsBackendApplicationTests {
     private ObjectMapper objectMapper;
 
     @Test
+    void vendorProfileSettingsPersistAndGcashOnlyUpdatesPreserveThem() {
+        Account vendor = accounts.save(new Account(
+            "Profile Vendor",
+            "stall-profile@example.test",
+            "not-a-login-hash",
+            AccountRole.VENDOR,
+            null,
+            "Profile Stall",
+            "verified"
+        ));
+
+        vendorProfileService.update(vendor, new VendorProfileRequest(
+            "09123456789",
+            "Updated Stall",
+            19,
+            "Lunch and snacks",
+            "7:00 AM - 7:00 PM"
+        ));
+
+        assertEquals("Updated Stall", vendorProfileService.get(vendor).stallName());
+        assertEquals(19, vendorProfileService.get(vendor).stallNumber());
+        assertEquals("Lunch and snacks", vendorProfileService.get(vendor).stallDescription());
+        assertEquals("7:00 AM - 7:00 PM", vendorProfileService.get(vendor).openingHours());
+
+        vendorProfileService.update(vendor, new VendorProfileRequest("09987654321"));
+
+        assertEquals("09987654321", vendorProfileService.get(vendor).gcashNumber());
+        assertEquals("Updated Stall", vendorProfileService.get(vendor).stallName());
+        assertEquals(19, vendorProfileService.get(vendor).stallNumber());
+        assertEquals("Lunch and snacks", vendorProfileService.get(vendor).stallDescription());
+        assertEquals("7:00 AM - 7:00 PM", vendorProfileService.get(vendor).openingHours());
+    }
+
+    @Test
     void bootstrapAdminStoresOnlyPasswordHash() {
         Account admin = accounts.findByEmailIgnoreCase("admin@example.test").orElseThrow();
 
@@ -210,6 +244,34 @@ class IskoeatsBackendApplicationTests {
         assertEquals(List.of(savedFood.name(), savedFood.name()), foodHistory.stream()
             .map(VendorFoodHistoryResponse::foodName)
             .toList());
+
+        FoodResponse maximumStockFood = foodService.create(verifiedVendor, new FoodRequest(
+            "Max Stock Meal",
+            "At the maximum stock limit.",
+            new BigDecimal("1.00"),
+            FoodRequest.MAX_STOCK,
+            "data:image/png;base64,AAAA",
+            List.of(),
+            false,
+            false,
+            true
+        ));
+        assertEquals(9999, maximumStockFood.stock());
+        FoodRequest overMaximumStockRequest = new FoodRequest(
+            "Over Stock Meal",
+            "Above the maximum stock limit.",
+            new BigDecimal("1.00"),
+            FoodRequest.MAX_STOCK + 1,
+            "data:image/png;base64,AAAA",
+            List.of(),
+            false,
+            false,
+            true
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> foodService.create(verifiedVendor, overMaximumStockRequest)
+        );
 
         String oversizedImage = "data:image/png;base64,"
             + Base64.getEncoder().encodeToString(new byte[2_621_441]);

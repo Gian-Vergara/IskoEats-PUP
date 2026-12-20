@@ -25,6 +25,19 @@ public class VendorProfileService {
         Account vendor = findVendor(principalAccount);
         ensureNotDeactivated(vendor);
         vendor.setGcashNumber(request.gcashNumber().trim());
+        if (request.stallName() != null) {
+            vendor.setStallName(request.stallName().trim());
+        }
+        if (request.stallNumber() != null) {
+            vendor.setStallNumber(request.stallNumber());
+        }
+        if (request.stallDescription() != null) {
+            String description = request.stallDescription().trim();
+            vendor.setStallDescription(description.isEmpty() ? null : description);
+        }
+        if (request.openingHours() != null) {
+            vendor.setOpeningHours(request.openingHours().trim());
+        }
         return VendorProfileResponse.from(accounts.save(vendor));
     }
 

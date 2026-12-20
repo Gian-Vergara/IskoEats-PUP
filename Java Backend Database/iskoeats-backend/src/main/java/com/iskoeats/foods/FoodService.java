@@ -160,6 +160,9 @@ public class FoodService {
     }
 
     private static void validateRequest(FoodRequest request) {
+        if (request.stock() < 0 || request.stock() > FoodRequest.MAX_STOCK) {
+            throw new IllegalArgumentException("Stock must be between 0 and 9,999.");
+        }
         if (request.allergens().stream().anyMatch(allergen -> !ALLOWED_ALLERGENS.contains(allergen))) {
             throw new IllegalArgumentException("One or more allergens are invalid.");
         }

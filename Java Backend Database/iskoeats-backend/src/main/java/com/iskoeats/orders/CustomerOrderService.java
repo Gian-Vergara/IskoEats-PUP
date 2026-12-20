@@ -98,7 +98,15 @@ public class CustomerOrderService {
                     .orElseThrow(() -> new IllegalArgumentException(
                         "A selected food item does not belong to this vendor."
                     ));
-                food.reserveStock(item.quantity());
+                try {
+                    food.reserveStock(item.quantity());
+                } catch (IllegalArgumentException exception) {
+                    throw new StockUnavailableException(
+                        vendor.getId(),
+                        "The selected food is no longer available in that quantity at " +
+                            vendor.getStallName() + "."
+                    );
+                }
                 reservedFoods.add(food);
                 order.addItem(new CustomerOrderItem(
                     food.getId(),

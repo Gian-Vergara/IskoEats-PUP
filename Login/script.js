@@ -102,7 +102,7 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (lockIfNeeded()) return;
 
-  const e1 = email.value.trim();
+  const e1 = email.value.trim().toLowerCase();
   const p1 = password.value;
 
   if (e1.length > MAX_LEN || p1.length > MAX_LEN) {

@@ -117,6 +117,19 @@
 
 </main>
 
+<button id="refundInboxButton" class="refund-inbox-button" type="button" aria-label="Open refund requests">
+  <span aria-hidden="true">✉</span>
+  <span id="refundInboxCount" class="refund-inbox-count hidden">0</span>
+</button>
+<aside id="refundInbox" class="refund-inbox hidden" aria-label="Refund requests">
+  <header class="refund-inbox-header">
+    <strong>Asking for a refund</strong>
+    <button id="refundInboxClose" type="button" aria-label="Close refund requests">&times;</button>
+  </header>
+  <p class="refund-inbox-note">Requests stay here for 24 hours.</p>
+  <div id="refundRequestList"></div>
+</aside>
+
 <!-- ===== END OF FOOTER ===== -->
 
 <!-- ===== MODALS ===== -->
@@ -193,8 +206,8 @@
     </div>
     <label>Price <span class="req">(required)</span></label>
     <input type="number" id="foodPrice" min="0">
-    <label>Stock <span class="req">(required)</span></label>
-    <input type="number" id="foodStock" min="0">
+    <label>Stock <span class="req">(required)</span> <span class="hint">Maximum 9,999</span></label>
+    <input type="number" id="foodStock" min="0" max="9999" step="1">
     <label>Food Thumbnail <span class="req">(required)</span></label>
     <label class="dropzone" id="dropzone" for="foodImage">
       <img id="thumbPreview" class="thumb-preview hidden" alt="">
@@ -302,6 +315,19 @@
         .finally(scheduleVendorNoticeRefresh);
     }, 15000);
   }
+  function scheduleVendorRefundRefresh() {
+    window.setTimeout(function() {
+      if (document.visibilityState !== "visible") {
+        scheduleVendorRefundRefresh();
+        return;
+      }
+      IskoEats.loadRefundRequests()
+        .catch(function(error) {
+          console.error("Unable to refresh vendor refund requests.", error);
+        })
+        .finally(scheduleVendorRefundRefresh);
+    }, 3000);
+  }
 
   IskoEatsAuth.requireRole("VENDOR")
     .then(function(account) {
@@ -310,7 +336,12 @@
       scheduleVendorOrderRefresh();
       scheduleVendorAccountRefresh();
       scheduleVendorNoticeRefresh();
-      var requests = [IskoEats.loadOrders(), IskoEats.loadAdminNotices()];
+      scheduleVendorRefundRefresh();
+      var requests = [
+        IskoEats.loadOrders(),
+        IskoEats.loadAdminNotices(),
+        IskoEats.loadRefundRequests()
+      ];
       if (!account.deletionScheduledAt) {
         requests.push(IskoEats.loadDocuments(), IskoEats.loadProfile());
         if (account.status === "verified") requests.push(IskoEats.loadFoods());

@@ -78,6 +78,7 @@ let currentPage = 'map';
 let orderLoadPromise = null;
 let accountDeletionAt = null;
 let displayedDeletionNoticeFor = null;
+let pendingRefundVendorId = null;
 function setCustomer(account) {
   if (!account || account.role !== 'CUSTOMER' || typeof account.name !== 'string' || !account.name.trim()) {
     throw new TypeError('The signed-in customer account is invalid.');
@@ -605,12 +606,87 @@ async function completeOrder() {
     showPage('orders');
   } catch (error) {
     console.error('Unable to place customer order.', error);
+    if (error.code === 'stock-unavailable' && Number.isSafeInteger(error.vendorId)) {
+      button.disabled = false;
+      button.textContent = 'Complete';
+      openRefundRequest(error.vendorId);
+      return;
+    }
     toast(error.message || 'Unable to place the order. Please try again.');
     button.disabled = false;
     button.textContent = 'Complete';
   }
 }
 const _rp = renderPayment; renderPayment = function (ids) { _rp(ids); checkComplete(); };
+
+function openRefundRequest(vendorId) {
+  const stall = vendors.find(item => item.apiId === vendorId);
+  if (!stall) {
+    toast('The unavailable stall could not be identified. Please contact support.');
+    return;
+  }
+  pendingRefundVendorId = vendorId;
+  $('refundIntro').textContent =
+    'The selected food is no longer available at ' + stall.stallName +
+    '. Send your GCash details to the stall to request a refund.';
+  $('refundFormPanel').classList.remove('hidden');
+  $('refundSuccessPanel').classList.add('hidden');
+  $('refundGcashNumber').value = '';
+  $('refundReferenceNumber').value = '';
+  $('refundGcashName').value = '';
+  $('refundMessage').value = '';
+  $('refundModal').classList.remove('hidden');
+  $('refundGcashNumber').focus();
+}
+
+$('refundForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!pendingRefundVendorId) {
+    toast('The refund request is missing its stall. Please contact support.');
+    return;
+  }
+  const button = $('refundSend');
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  try {
+    const request = await IskoEatsAuth.api('/customer/refund-requests', {
+      method: 'POST',
+      body: {
+        vendorId: pendingRefundVendorId,
+        gcashNumber: $('refundGcashNumber').value.trim(),
+        referenceNumber: $('refundReferenceNumber').value.trim(),
+        gcashName: $('refundGcashName').value.trim(),
+        message: $('refundMessage').value.trim()
+      }
+    });
+    if (!request || !Number.isSafeInteger(request.id)) {
+      throw new TypeError('The refund request response is invalid.');
+    }
+    const stall = vendors.find(item => item.apiId === pendingRefundVendorId);
+    $('refundConfirmationStall').textContent = stall ? stall.stallName : 'Food stall';
+    $('refundConfirmationId').textContent = 'IE-R' + request.id;
+    $('refundConfirmationNumber').textContent = request.gcashNumber;
+    $('refundConfirmationReference').textContent = request.referenceNumber;
+    $('refundFormPanel').classList.add('hidden');
+    $('refundSuccessPanel').classList.remove('hidden');
+    Object.values(proofs).forEach(proof => URL.revokeObjectURL(proof.url));
+    proofs = {};
+    cart = {};
+    paymentStep = false;
+    saveState();
+    updateBar();
+  } catch (error) {
+    toast(error.message || 'Unable to send the refund request. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Ask for a refund';
+  }
+});
+$('refundDone').onclick = () => {
+  $('refundModal').classList.add('hidden');
+  pendingRefundVendorId = null;
+  showPage('cart');
+};
 
 function renderOrders() {
   const statusIndex = { PENDING: 0, PREPARING: 1, READY: 2, COMPLETED: 3, CANCELLED: 3 };

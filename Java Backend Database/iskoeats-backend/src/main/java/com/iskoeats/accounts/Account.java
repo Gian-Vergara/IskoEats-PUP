@@ -49,6 +49,15 @@ public class Account {
     @Column(name = "gcash_number", length = 11)
     private String gcashNumber;
 
+    @Column(name = "stall_number")
+    private Integer stallNumber;
+
+    @Column(name = "stall_description", length = 39)
+    private String stallDescription;
+
+    @Column(name = "opening_hours", length = 40)
+    private String openingHours;
+
     @Column(name = "map_x")
     private Double mapX;
 
@@ -150,6 +159,30 @@ public class Account {
 
     public void setGcashNumber(String gcashNumber) {
         this.gcashNumber = gcashNumber;
+    }
+
+    public Integer getStallNumber() {
+        return stallNumber;
+    }
+
+    public void setStallNumber(Integer stallNumber) {
+        this.stallNumber = stallNumber;
+    }
+
+    public String getStallDescription() {
+        return stallDescription;
+    }
+
+    public void setStallDescription(String stallDescription) {
+        this.stallDescription = stallDescription;
+    }
+
+    public String getOpeningHours() {
+        return openingHours;
+    }
+
+    public void setOpeningHours(String openingHours) {
+        this.openingHours = openingHours;
     }
 
     public Double getMapX() {

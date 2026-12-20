@@ -13,6 +13,7 @@ const canSeeHistory = ROLE === 'vendor' || ROLE === 'admin';
 const changeLog = [];
 const foodHistoryEntries = [];
 const ALLERGENS = ['Peanuts', 'Tree nuts', 'Milk', 'Egg', 'Wheat', 'Soy', 'Fish', 'Shellfish', 'Honey', 'Mushroom', 'Corn', 'Coconut', 'Chocolate'];
+const MAX_FOOD_STOCK = 9999;
 function logChange(action, title, detail) {
   const time = new Date();
   changeLog.unshift({ action, title, detail, time, by: ROLE === 'admin' ? 'Admin' : vendorFullName() });
@@ -23,6 +24,8 @@ const STEPS = ['Pending', 'Preparing', 'Ready', 'Completed'];
 const orders = [];
 let orderLoadPromise = null;
 let orderLoadGeneration = 0;
+let refundRequests = [];
+let refundRequestLoadPromise = null;
 let accountDeletionAt = null;
 let displayedDeletionNoticeFor = null;
 function renderVendorName() { $('vendorName').textContent = vendorFullName(); }
@@ -108,6 +111,10 @@ async function loadFoods() {
 async function loadProfile() {
   const profile = await IskoEatsAuth.api('/vendor/profile');
   stall.gcash = profile.gcashNumber || '';
+  if (typeof profile.stallName === 'string') stall.name = profile.stallName;
+  stall.number = Number.isSafeInteger(profile.stallNumber) ? profile.stallNumber : null;
+  stall.desc = typeof profile.stallDescription === 'string' ? profile.stallDescription : '';
+  stall.hours = typeof profile.openingHours === 'string' ? profile.openingHours : '';
   renderInfo();
   return profile;
 }
@@ -259,8 +266,26 @@ async function loadAdminNotices() {
     container.appendChild(card);
   });
 }
+async function loadRefundRequests() {
+  if (refundRequestLoadPromise) return refundRequestLoadPromise;
+  refundRequestLoadPromise = (async function() {
+    const savedRequests = await IskoEatsAuth.api('/vendor/refund-requests');
+    if (!Array.isArray(savedRequests)) {
+      throw new TypeError('The refund request response is invalid.');
+    }
+    refundRequests = savedRequests;
+    renderRefundRequests();
+    return refundRequests;
+  })();
+  try {
+    return await refundRequestLoadPromise;
+  } finally {
+    refundRequestLoadPromise = null;
+  }
+}
 window.IskoEats = {
-  orders, setVendor, loadFoods, loadDocuments, loadProfile, loadOrders, refreshAccount, loadAdminNotices
+  orders, setVendor, loadFoods, loadDocuments, loadProfile, loadOrders, loadRefundRequests,
+  refreshAccount, loadAdminNotices
 };
 const stall = { gcash: '', name: '', desc: '', hours: '', number: null, verified: false };
 let currentPage = 'map';
@@ -352,6 +377,28 @@ $('burgerBtn').onclick = e => {
 $('menuLogout').onclick = () => IskoEatsAuth.logout().catch(error => toast(error.message));
 document.addEventListener('click', e => { if (!e.target.closest('.burger-menu')) closePopups(); });
 document.addEventListener('dragstart', e => e.preventDefault());
+
+function renderRefundRequests() {
+  $('refundInboxCount').textContent = String(refundRequests.length);
+  $('refundInboxCount').classList.toggle('hidden', refundRequests.length === 0);
+  const list = $('refundRequestList');
+  if (!refundRequests.length) {
+    list.innerHTML = '<div class="refund-empty">No refund requests right now.</div>';
+    return;
+  }
+  list.innerHTML = refundRequests.map(request => `
+    <article class="refund-request">
+      <h3>${esc(request.customerName)} is asking for a refund</h3>
+      <p><strong>Request:</strong> IE-R${esc(request.id)}</p>
+      <p><strong>GCash number:</strong> ${esc(request.gcashNumber)}</p>
+      <p><strong>GCash reference number:</strong> ${esc(request.referenceNumber || 'Not recorded')}</p>
+      <p><strong>GCash name:</strong> ${esc(request.gcashName || 'Not provided')}</p>
+      <p><strong>Message:</strong> ${esc(request.message || 'No message')}</p>
+      <time datetime="${esc(request.createdAt)}">${esc(new Date(request.createdAt).toLocaleString())}</time>
+    </article>`).join('');
+}
+$('refundInboxButton').onclick = () => $('refundInbox').classList.toggle('hidden');
+$('refundInboxClose').onclick = () => $('refundInbox').classList.add('hidden');
 
 /* ===== opening hours pickers (every 30 min, 5:00 AM - 10:00 PM) ===== */
 const TIMES = [];
@@ -467,7 +514,13 @@ $('saveStallBtn').onclick = async () => {
   try {
     await IskoEatsAuth.api('/vendor/profile', {
       method: 'PUT',
-      body: { gcashNumber: gc }
+      body: {
+        gcashNumber: gc,
+        stallName: nm,
+        stallNumber: +num,
+        stallDescription: cleanText($('stallDescInput').value).slice(0, 39).trim(),
+        openingHours: $('hoursOpen').value + ' - ' + $('hoursClose').value
+      }
     });
   } catch (error) {
     toast('Unable to save GCash number: ' + error.message);
@@ -701,11 +754,14 @@ $('saveFoodBtn').onclick = async () => {
   if (!stall.verified) return toast('Food uploads are available after your account is verified.');
   const name = cleanText($('foodName').value).slice(0, 25).trim();
   const al = readAllergens();
+  const stockInput = $('foodStock').value;
+  const stock = Number(stockInput);
+  const stockOk = stockInput !== '' && Number.isInteger(stock) && stock >= 0 && stock <= MAX_FOOD_STOCK;
   const checks = [
     ['foodName', !!name],
     ['foodDesc', !!$('foodDesc').value.trim()],
     ['foodPrice', $('foodPrice').value !== '' && Number($('foodPrice').value) > 0],
-    ['foodStock', $('foodStock').value !== '' && Number($('foodStock').value) >= 0],
+    ['foodStock', stockOk],
   ];
   checks.forEach(([id, ok]) => $(id).classList.toggle('invalid', !ok));
   const imgOk = !!pendingImage;
@@ -714,6 +770,9 @@ $('saveFoodBtn').onclick = async () => {
   $('allergenBox').classList.toggle('invalid', !alOk);
   $('allergenErr').classList.toggle('hidden', alOk);
   const allOk = checks.every(c => c[1]) && imgOk && alOk;
+  $('foodErr').textContent = stockOk
+    ? 'Please fill in all required fields.'
+    : 'Stock must be a whole number between 0 and 9,999.';
   $('foodErr').classList.toggle('hidden', allOk);
   if (!allOk) return;
   const id = Number($('foodId').value);
@@ -723,12 +782,12 @@ $('saveFoodBtn').onclick = async () => {
     name,
     desc: $('foodDesc').value.trim(),
     price: Number($('foodPrice').value),
-    stock: Number($('foodStock').value),
+    stock,
     image: pendingImage,
     allergens: al.list,
     halal: $('foodHalal').checked,
     vegan: $('foodVegan').checked,
-    on: existing ? existing.on : Number($('foodStock').value) > 0
+    on: existing ? existing.on : stock > 0
   };
   const button = $('saveFoodBtn');
   button.disabled = true;

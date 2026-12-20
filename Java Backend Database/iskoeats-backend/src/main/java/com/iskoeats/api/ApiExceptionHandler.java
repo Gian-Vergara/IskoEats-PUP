@@ -1,5 +1,6 @@
 package com.iskoeats.api;
 
+import com.iskoeats.orders.StockUnavailableException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,15 @@ public class ApiExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> badRequest(IllegalArgumentException exception) {
         return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(StockUnavailableException.class)
+    public ResponseEntity<Map<String, Object>> stockUnavailable(StockUnavailableException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(
+            "message", exception.getMessage(),
+            "code", "stock-unavailable",
+            "vendorId", exception.getVendorId()
+        ));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
