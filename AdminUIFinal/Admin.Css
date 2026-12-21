@@ -1394,15 +1394,19 @@ body.vendor-mode #approvalcontainer {
 #send, #scrap{
     display: inline-block;
     flex: 0 0 auto;
-    width: 11vh;
-    font-size: 21px;
+    width: auto;
+    min-width: 104px;
+    height: 40px;
+    box-sizing: border-box;
+    font-size: 18px;
     border: none;
     border-radius: 20px;
     background-color: rgb(165, 1, 1);
-    padding: 7px;
+    padding: 7px 12px;
     color: white;
     margin-top: 10px;
     font-weight: 600;
+    white-space: nowrap;
     
 }
 
